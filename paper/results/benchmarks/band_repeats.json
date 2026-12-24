@@ -1,0 +1,60 @@
+{
+ "units": "kBT at 300 K",
+ "noise_per_component": 1e-06,
+ "build": "MERRILL 2.2.1 with patches 0001 and 0002",
+ "bands": {
+  "core_rotation_100nm": {
+   "reported": 47.45,
+   "new_run": 47.45,
+   "repeats": [
+    47.45,
+    47.45,
+    47.45,
+    47.45,
+    47.45,
+    47.45,
+    47.45,
+    47.45
+   ]
+  },
+  "direct_180deg_100nm": {
+   "reported": 111.94,
+   "new_run": 187.85,
+   "repeats": [
+    113.66,
+    187.6,
+    188.21,
+    127.49,
+    126.51,
+    127.23,
+    183.05,
+    197.22
+   ]
+  },
+  "chirality_changing_100nm": {
+   "reported": 2111.64,
+   "new_run": 2112.48,
+   "repeats": []
+  },
+  "prism_h10": {
+   "reported": 1248.97,
+   "new_run": 1437.06,
+   "repeats": [
+    938.3,
+    1192.19,
+    1216.77,
+    1096.66
+   ]
+  },
+  "prism_h10_K2_0": {
+   "reported": 962.05,
+   "new_run": 1425.28,
+   "repeats": []
+  },
+  "prism_h6.67": {
+   "reported": 981.06,
+   "new_run": 1038.58,
+   "repeats": []
+  }
+ }
+}

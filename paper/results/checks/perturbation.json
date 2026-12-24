@@ -1,0 +1,930 @@
+{
+ "protocol": "three smooth random perturbations (constant, linear and quadratic field in the node coordinates, projected perpendicular to m) scaled to 8 deg rms, each relaxed with the tight protocol; a state is a minimum if every perturbation returns within 1 deg rms and 0.05 kBT300",
+ "states": {
+  "benchmarks__CO_lems__img03_relaxed": {
+   "minimum": true,
+   "dE_kBT": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "shift_deg": [
+    0.0,
+    0.01,
+    0.02
+   ]
+  },
+  "benchmarks__CO_lems__img08_relaxed": {
+   "minimum": true,
+   "dE_kBT": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "shift_deg": [
+    0.03,
+    0.04,
+    0.02
+   ]
+  },
+  "benchmarks__CO_lems__img11_relaxed": {
+   "minimum": true,
+   "dE_kBT": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "shift_deg": [
+    0.02,
+    0.06,
+    0.03
+   ]
+  },
+  "benchmarks__CO_lems__img14_relaxed": {
+   "minimum": true,
+   "dE_kBT": [
+    -0.0,
+    0.001,
+    0.0
+   ],
+   "shift_deg": [
+    0.01,
+    0.08,
+    0.03
+   ]
+  },
+  "benchmarks__LEM__p05_8_relaxed": {
+   "minimum": true,
+   "dE_kBT": [
+    -0.0,
+    -0.0,
+    0.0
+   ],
+   "shift_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "benchmarks__LEM__ref10_relaxed": {
+   "minimum": true,
+   "dE_kBT": [
+    0.0,
+    -0.0,
+    -0.0
+   ],
+   "shift_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "benchmarks__MC_h12.5__Ir": {
+   "minimum": true,
+   "dE_kBT": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "shift_deg": [
+    0.01,
+    0.01,
+    0.0
+   ]
+  },
+  "benchmarks__MC_h12.5__m0r": {
+   "minimum": true,
+   "dE_kBT": [
+    -0.0,
+    0.0,
+    0.0
+   ],
+   "shift_deg": [
+    0.01,
+    0.0,
+    0.0
+   ]
+  },
+  "benchmarks__MC_h7.5__Ir": {
+   "minimum": true,
+   "dE_kBT": [
+    0.0,
+    0.001,
+    0.0
+   ],
+   "shift_deg": [
+    0.01,
+    0.01,
+    0.01
+   ]
+  },
+  "benchmarks__MC_h7.5__m0r": {
+   "minimum": true,
+   "dE_kBT": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "shift_deg": [
+    0.01,
+    0.02,
+    0.01
+   ]
+  },
+  "benchmarks__MC_h9.38__Ir": {
+   "minimum": true,
+   "dE_kBT": [
+    -0.0,
+    -0.0,
+    0.0
+   ],
+   "shift_deg": [
+    0.01,
+    0.01,
+    0.01
+   ]
+  },
+  "benchmarks__MC_h9.38__m0r": {
+   "minimum": true,
+   "dE_kBT": [
+    -0.0,
+    0.0,
+    0.0
+   ],
+   "shift_deg": [
+    0.01,
+    0.01,
+    0.01
+   ]
+  },
+  "natural__V092__run__lem_random0": {
+   "minimum": true,
+   "dE_kBT": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "shift_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "natural__V092__run__lem_u0p0": {
+   "minimum": true,
+   "dE_kBT": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "shift_deg": [
+    0.01,
+    0.01,
+    0.0
+   ]
+  },
+  "natural__V092__run_rot1__lem_random6": {
+   "minimum": true,
+   "dE_kBT": [
+    0.0,
+    -0.0,
+    -0.0
+   ],
+   "shift_deg": [
+    0.05,
+    0.05,
+    0.01
+   ]
+  },
+  "natural__V092__run_rot1__lem_u0p0": {
+   "minimum": true,
+   "dE_kBT": [
+    -0.0,
+    -0.0,
+    0.0
+   ],
+   "shift_deg": [
+    0.01,
+    0.05,
+    0.01
+   ]
+  },
+  "natural__V092__run_rot2__lem_random4": {
+   "minimum": true,
+   "dE_kBT": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "shift_deg": [
+    0.0,
+    0.01,
+    0.01
+   ]
+  },
+  "natural__V092__run_rot2__lem_up00": {
+   "minimum": true,
+   "dE_kBT": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "shift_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "natural__V117__run__lem_random4": {
+   "minimum": true,
+   "dE_kBT": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "shift_deg": [
+    0.01,
+    0.01,
+    0.02
+   ]
+  },
+  "natural__V117__run__lem_up00": {
+   "minimum": true,
+   "dE_kBT": [
+    -0.0,
+    -0.0,
+    -0.0
+   ],
+   "shift_deg": [
+    0.01,
+    0.01,
+    0.02
+   ]
+  },
+  "natural__V117__run_rot1__lem_random0": {
+   "minimum": true,
+   "dE_kBT": [
+    -0.0,
+    0.0,
+    0.0
+   ],
+   "shift_deg": [
+    0.01,
+    0.01,
+    0.0
+   ]
+  },
+  "natural__V117__run_rot1__lem_umpp": {
+   "minimum": true,
+   "dE_kBT": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "shift_deg": [
+    0.01,
+    0.01,
+    0.01
+   ]
+  },
+  "rank__S100_n3__rel1_0": {
+   "minimum": false,
+   "dE_kBT": [
+    -112.645,
+    -113.576,
+    -112.849
+   ],
+   "shift_deg": [
+    58.67,
+    58.62,
+    58.53
+   ]
+  },
+  "rank__S100_n3__rel1_1": {
+   "minimum": false,
+   "dE_kBT": [
+    -47.603,
+    -47.451,
+    -47.603
+   ],
+   "shift_deg": [
+    38.06,
+    38.09,
+    38.03
+   ]
+  },
+  "rank__S100_n3__rel1_2": {
+   "minimum": true,
+   "dE_kBT": [
+    0.01,
+    0.001,
+    0.0
+   ],
+   "shift_deg": [
+    0.3,
+    0.06,
+    0.03
+   ]
+  },
+  "rank__S100_n4__rel1_0": {
+   "minimum": false,
+   "dE_kBT": [
+    -111.307,
+    -111.318,
+    -111.318
+   ],
+   "shift_deg": [
+    58.59,
+    58.62,
+    58.6
+   ]
+  },
+  "rank__S100_n4__rel1_1": {
+   "minimum": false,
+   "dE_kBT": [
+    0.001,
+    -47.868,
+    -0.007
+   ],
+   "shift_deg": [
+    0.16,
+    37.97,
+    0.77
+   ]
+  },
+  "rank__S100_n4__rel1_2": {
+   "minimum": true,
+   "dE_kBT": [
+    0.0,
+    -0.0,
+    -0.0
+   ],
+   "shift_deg": [
+    0.04,
+    0.01,
+    0.03
+   ]
+  },
+  "rank__S100_n5__rel1_0": {
+   "minimum": false,
+   "dE_kBT": [
+    -110.753,
+    -110.758,
+    -110.629
+   ],
+   "shift_deg": [
+    58.5,
+    58.48,
+    58.57
+   ]
+  },
+  "rank__S100_n5__rel1_1": {
+   "minimum": false,
+   "dE_kBT": [
+    -48.002,
+    -0.003,
+    -48.269
+   ],
+   "shift_deg": [
+    38.01,
+    0.38,
+    37.97
+   ]
+  },
+  "rank__S100_n5__rel1_2": {
+   "minimum": true,
+   "dE_kBT": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "shift_deg": [
+    0.02,
+    0.02,
+    0.02
+   ]
+  },
+  "rank__S80_n2__rel1_0": {
+   "minimum": true,
+   "dE_kBT": [
+    0.004,
+    0.008,
+    0.003
+   ],
+   "shift_deg": [
+    0.15,
+    0.28,
+    0.12
+   ]
+  },
+  "rank__S80_n2__rel1_1": {
+   "minimum": true,
+   "dE_kBT": [
+    0.0,
+    0.008,
+    0.009
+   ],
+   "shift_deg": [
+    0.11,
+    0.59,
+    0.64
+   ]
+  },
+  "rank__S80_n2__rel1_2": {
+   "minimum": true,
+   "dE_kBT": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "shift_deg": [
+    0.02,
+    0.04,
+    0.08
+   ]
+  },
+  "rank__S80_n3__rel1_0": {
+   "minimum": true,
+   "dE_kBT": [
+    0.002,
+    0.002,
+    -0.0
+   ],
+   "shift_deg": [
+    0.14,
+    0.11,
+    0.1
+   ]
+  },
+  "rank__S80_n3__rel1_1": {
+   "minimum": true,
+   "dE_kBT": [
+    0.0,
+    -0.0,
+    0.001
+   ],
+   "shift_deg": [
+    0.16,
+    0.05,
+    0.07
+   ]
+  },
+  "rank__S80_n3__rel1_2": {
+   "minimum": true,
+   "dE_kBT": [
+    -0.0,
+    -0.0,
+    0.001
+   ],
+   "shift_deg": [
+    0.02,
+    0.04,
+    0.07
+   ]
+  },
+  "rank__S80_n4__rel1_0": {
+   "minimum": true,
+   "dE_kBT": [
+    0.001,
+    0.0,
+    0.001
+   ],
+   "shift_deg": [
+    0.14,
+    0.1,
+    0.08
+   ]
+  },
+  "rank__S80_n4__rel1_1": {
+   "minimum": true,
+   "dE_kBT": [
+    0.002,
+    0.0,
+    0.003
+   ],
+   "shift_deg": [
+    0.23,
+    0.05,
+    0.27
+   ]
+  },
+  "rank__S80_n4__rel1_2": {
+   "minimum": true,
+   "dE_kBT": [
+    -0.0,
+    -0.0,
+    -0.0
+   ],
+   "shift_deg": [
+    0.02,
+    0.04,
+    0.06
+   ]
+  },
+  "rank__S80_n5__rel1_0": {
+   "minimum": true,
+   "dE_kBT": [
+    0.0,
+    0.001,
+    0.0
+   ],
+   "shift_deg": [
+    0.08,
+    0.13,
+    0.04
+   ]
+  },
+  "rank__S80_n5__rel1_1": {
+   "minimum": true,
+   "dE_kBT": [
+    -0.0,
+    -0.0,
+    0.0
+   ],
+   "shift_deg": [
+    0.18,
+    0.08,
+    0.19
+   ]
+  },
+  "rank__S80_n5__rel1_2": {
+   "minimum": true,
+   "dE_kBT": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "shift_deg": [
+    0.03,
+    0.11,
+    0.09
+   ]
+  },
+  "sweep__S080__gs_uniform001": {
+   "minimum": false,
+   "dE_kBT": [
+    -299.794,
+    -359.196,
+    -359.195
+   ],
+   "shift_deg": [
+    54.93,
+    43.21,
+    43.21
+   ]
+  },
+  "sweep__S080__gs_vortex110": {
+   "minimum": true,
+   "dE_kBT": [
+    -0.002,
+    -0.003,
+    -0.003
+   ],
+   "shift_deg": [
+    0.14,
+    0.42,
+    0.42
+   ]
+  },
+  "sweep__S080__gs_vortex111": {
+   "minimum": true,
+   "dE_kBT": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "shift_deg": [
+    0.03,
+    0.03,
+    0.04
+   ]
+  },
+  "sweep__S100__gs_uniform001": {
+   "minimum": true,
+   "dE_kBT": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "shift_deg": [
+    0.06,
+    0.04,
+    0.02
+   ]
+  },
+  "sweep__S100__gs_vortex110": {
+   "minimum": false,
+   "dE_kBT": [
+    -0.01,
+    -0.053,
+    -0.048
+   ],
+   "shift_deg": [
+    0.55,
+    1.46,
+    2.28
+   ]
+  },
+  "sweep__S100__gs_vortex111": {
+   "minimum": true,
+   "dE_kBT": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "shift_deg": [
+    0.07,
+    0.03,
+    0.05
+   ]
+  },
+  "sweep__S120__gs_random0": {
+   "minimum": true,
+   "dE_kBT": [
+    -0.0,
+    -0.0,
+    0.0
+   ],
+   "shift_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "sweep__S120__gs_uniform001": {
+   "minimum": true,
+   "dE_kBT": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "shift_deg": [
+    0.01,
+    0.0,
+    0.01
+   ]
+  },
+  "sweep__S120__gs_vortex110": {
+   "minimum": true,
+   "dE_kBT": [
+    -0.0,
+    0.0,
+    -0.0
+   ],
+   "shift_deg": [
+    0.01,
+    0.04,
+    0.01
+   ]
+  },
+  "sweep__S150__gs_random1": {
+   "minimum": true,
+   "dE_kBT": [
+    -0.0,
+    -0.0,
+    0.0
+   ],
+   "shift_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "sweep__S150__gs_uniform001": {
+   "minimum": true,
+   "dE_kBT": [
+    0.0,
+    -0.0,
+    -0.0
+   ],
+   "shift_deg": [
+    0.01,
+    0.0,
+    0.0
+   ]
+  },
+  "sweep__S150__gs_vortex110": {
+   "minimum": true,
+   "dE_kBT": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "shift_deg": [
+    0.01,
+    0.01,
+    0.01
+   ]
+  },
+  "sweep__S180__gs_uniform001": {
+   "minimum": true,
+   "dE_kBT": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "shift_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "sweep__S180__gs_vortex110": {
+   "minimum": true,
+   "dE_kBT": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "shift_deg": [
+    0.01,
+    0.01,
+    0.0
+   ]
+  },
+  "sweep__S180__gs_vortex111": {
+   "minimum": true,
+   "dE_kBT": [
+    0.0,
+    -0.0,
+    -0.0
+   ],
+   "shift_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "sweep__S200__gs_uniform001": {
+   "minimum": true,
+   "dE_kBT": [
+    -0.0,
+    0.0,
+    0.0
+   ],
+   "shift_deg": [
+    0.01,
+    0.01,
+    0.0
+   ]
+  },
+  "sweep__S200__gs_uniform110": {
+   "minimum": true,
+   "dE_kBT": [
+    -0.0,
+    0.0,
+    0.0
+   ],
+   "shift_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "sweep__S200__gs_vortex110": {
+   "minimum": true,
+   "dE_kBT": [
+    0.0,
+    -0.0,
+    -0.0
+   ],
+   "shift_deg": [
+    0.01,
+    0.0,
+    0.0
+   ]
+  },
+  "sweep__S250__gs_uniform001": {
+   "minimum": true,
+   "dE_kBT": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "shift_deg": [
+    0.0,
+    0.0,
+    0.01
+   ]
+  },
+  "sweep__S250__gs_vortex110": {
+   "minimum": true,
+   "dE_kBT": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "shift_deg": [
+    0.01,
+    0.01,
+    0.0
+   ]
+  },
+  "natural__V091__run__net__node0_r": {
+   "minimum": true,
+   "dE_kBT": [
+    0.0338,
+    0.0435,
+    0.0263
+   ],
+   "shift_deg": [
+    0.032,
+    0.034,
+    0.016
+   ]
+  },
+  "natural__V091__run__net__node2_r": {
+   "minimum": null,
+   "dE_kBT": [
+    0.0299,
+    0.0478,
+    0.059
+   ],
+   "shift_deg": [
+    0.015,
+    0.043,
+    0.029
+   ],
+   "label": "yes (0.06)",
+   "note": "one trial ends 0.059 above the reference within 0.03 deg"
+  },
+  "natural__V091__run__net__node4_r": {
+   "minimum": true,
+   "dE_kBT": [
+    0.0474,
+    -0.0075,
+    0.047
+   ],
+   "shift_deg": [
+    0.041,
+    0.007,
+    0.042
+   ]
+  },
+  "V091_explore__out__family 3": {
+   "minimum": true,
+   "dE_kBT": [
+    0.0024,
+    -0.026,
+    0.0032
+   ],
+   "shift_deg": [
+    0.015,
+    0.063,
+    0.015
+   ]
+  },
+  "natural__V116__run__net__node0_r": {
+   "minimum": true,
+   "dE_kBT": [
+    -0.0008,
+    -0.0004,
+    -0.0004
+   ],
+   "shift_deg": [
+    0.014,
+    0.02,
+    0.026
+   ]
+  },
+  "natural__V116__run__net__node2_r": {
+   "minimum": true,
+   "dE_kBT": [
+    0.0021,
+    0.0007,
+    0.002
+   ],
+   "shift_deg": [
+    0.024,
+    0.004,
+    0.025
+   ]
+  },
+  "natural__V116__run__net__node4_r": {
+   "minimum": true,
+   "dE_kBT": [
+    0.0003,
+    0.0,
+    0.0002
+   ],
+   "shift_deg": [
+    0.021,
+    0.016,
+    0.01
+   ]
+  },
+  "V116_explore__out__family 3": {
+   "minimum": true,
+   "dE_kBT": [
+    -0.0005,
+    -0.0002,
+    -0.0005
+   ],
+   "shift_deg": [
+    0.034,
+    0.005,
+    0.027
+   ]
+  }
+ }
+}

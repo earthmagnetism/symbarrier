@@ -3,39 +3,39 @@
  "n_nodes": 4656,
  "n_tets": 24738,
  "esvd_nm": 100.8,
- "lem_search_s": 771.7,
+ "lem_search_s": 965.9,
  "distinct_LEMs_mod_T": [
   {
-   "tag": "uppm",
+   "tag": "u00p",
    "E_kBT": 0.0,
-   "count": 7,
+   "count": 8,
    "mean_m": 0.823,
    "mean_m_dir": [
-    -0.013,
-    -0.314,
-    -0.949
+    0.013,
+    0.313,
+    0.95
    ]
   },
   {
    "tag": "random4",
-   "E_kBT": 22.66,
+   "E_kBT": 22.93,
    "count": 4,
    "mean_m": 0.796,
    "mean_m_dir": [
     0.002,
-    0.237,
+    0.236,
     0.972
    ]
   },
   {
-   "tag": "up00",
-   "E_kBT": 101.23,
-   "count": 4,
+   "tag": "random7",
+   "E_kBT": 99.78,
+   "count": 3,
    "mean_m": 0.245,
    "mean_m_dir": [
-    0.992,
-    0.11,
-    -0.058
+    -0.992,
+    -0.108,
+    0.066
    ]
   }
  ],
@@ -46,8 +46,8 @@
   "n_nodes": 6,
   "family_energy_kBT": {
    "0": 0.0,
-   "1": 22.66,
-   "2": 101.23
+   "1": 22.93,
+   "2": 99.78
   },
   "nodes_per_family": {
    "0": 2,
@@ -59,31 +59,31 @@
   "n_short_edges": 13,
   "n_edge_classes": 7,
   "n_edges_in_network": 13,
-  "endpoint_relax_shift_deg_max": 0.03,
+  "endpoint_relax_shift_deg_max": 0.0,
   "minus_m0_node": 1,
   "minus_m0_match_deg": 0.0,
-  "minimax_m0_to_minus_m0_kBT": 250.38,
+  "minimax_m0_to_minus_m0_kBT": 249.51,
   "split_states": [
    {
     "hop": "0-1",
     "image": 10,
-    "rms_to_nearest_node_deg": 0.3,
+    "rms_to_nearest_node_deg": 0.0,
     "new": false,
     "file": "split_0_1_10_r.dat"
    },
    {
-    "hop": "0-2",
+    "hop": "0-3",
     "image": 6,
     "rms_to_nearest_node_deg": 0.0,
     "new": false,
-    "file": "split_0_2_6_r.dat"
+    "file": "split_0_3_6_r.dat"
    },
    {
-    "hop": "0-2",
+    "hop": "0-3",
     "image": 13,
     "rms_to_nearest_node_deg": 47.7,
     "new": true,
-    "file": "split_0_2_13_r.dat"
+    "file": "split_0_3_13_r.dat"
    },
    {
     "hop": "2-4",
@@ -95,123 +95,123 @@
    {
     "hop": "2-5",
     "image": 9,
-    "rms_to_nearest_node_deg": 0.4,
+    "rms_to_nearest_node_deg": 0.0,
     "new": false,
     "file": "split_2_5_9_r.dat"
    }
   ],
   "escape_barrier_by_family_kBT": {
-   "0": 135.03,
-   "1": 112.37,
-   "2": 142.88
+   "0": 133.82,
+   "1": 110.89,
+   "2": 142.59
   },
   "timing": {
-   "orbits_s": 4.1,
-   "relax_s": 19.4,
-   "hops_s": 3002.1,
-   "total_s": 3141.0
+   "orbits_s": 2.3,
+   "relax_s": 19.7,
+   "hops_s": 2946.1,
+   "total_s": 3152.7
   },
-  "total_path_evals": 851,
+  "total_path_evals": 839,
   "hops": {
    "0-1": {
-    "saddle_E_kBT": 250.38,
-    "barrier_from_a": 250.38,
-    "barrier_from_b": 250.38,
+    "saddle_E_kBT": 249.51,
+    "barrier_from_a": 249.51,
+    "barrier_from_b": 249.51,
     "stop": "failed",
-    "evals": 114,
-    "wall_s": 403.7,
+    "evals": 111,
+    "wall_s": 388.2,
     "interior_minima_images": [
      10
     ]
    },
    "0-2": {
-    "saddle_E_kBT": 725.97,
-    "barrier_from_a": 725.97,
-    "barrier_from_b": 703.31,
+    "saddle_E_kBT": 133.82,
+    "barrier_from_a": 133.82,
+    "barrier_from_b": 110.89,
+    "stop": "failed",
+    "evals": 118,
+    "wall_s": 350.7,
+    "interior_minima_images": []
+   },
+   "0-3": {
+    "saddle_E_kBT": 722.79,
+    "barrier_from_a": 722.79,
+    "barrier_from_b": 699.86,
     "stop": "stagnation",
     "evals": 131,
-    "wall_s": 553.8,
+    "wall_s": 556.5,
     "interior_minima_images": [
      6,
      13
     ]
    },
-   "0-3": {
-    "saddle_E_kBT": 135.03,
-    "barrier_from_a": 135.03,
-    "barrier_from_b": 112.37,
-    "stop": "failed",
-    "evals": 128,
-    "wall_s": 371.3,
-    "interior_minima_images": []
-   },
    "0-4": {
-    "saddle_E_kBT": 244.11,
-    "barrier_from_a": 244.11,
-    "barrier_from_b": 142.88,
+    "saddle_E_kBT": 242.37,
+    "barrier_from_a": 242.37,
+    "barrier_from_b": 142.59,
     "stop": "failed",
-    "evals": 113,
-    "wall_s": 403.8,
+    "evals": 116,
+    "wall_s": 402.9,
     "interior_minima_images": []
    },
    "0-5": {
-    "saddle_E_kBT": 255.55,
-    "barrier_from_a": 255.55,
-    "barrier_from_b": 154.32,
+    "saddle_E_kBT": 254.81,
+    "barrier_from_a": 254.81,
+    "barrier_from_b": 155.03,
     "stop": "failed",
-    "evals": 114,
-    "wall_s": 322.2,
+    "evals": 113,
+    "wall_s": 358.8,
     "interior_minima_images": []
    },
    "2-4": {
-    "saddle_E_kBT": 574.98,
-    "barrier_from_a": 552.32,
-    "barrier_from_b": 473.75,
+    "saddle_E_kBT": 305.02,
+    "barrier_from_a": 282.09,
+    "barrier_from_b": 205.24,
     "stop": "failed",
-    "evals": 120,
-    "wall_s": 457.7,
+    "evals": 122,
+    "wall_s": 467.8,
     "interior_minima_images": [
      9
     ]
    },
    "2-5": {
-    "saddle_E_kBT": 303.8,
-    "barrier_from_a": 281.14,
-    "barrier_from_b": 202.57,
-    "stop": "stagnation",
-    "evals": 131,
-    "wall_s": 489.6,
+    "saddle_E_kBT": 573.18,
+    "barrier_from_a": 550.25,
+    "barrier_from_b": 473.4,
+    "stop": "failed",
+    "evals": 128,
+    "wall_s": 421.2,
     "interior_minima_images": [
      9
     ]
    }
   },
-  "wall_s": 3141.4
+  "wall_s": 3153.0
  },
  "single_band_default": {
-  "barrier_kBT": 782.34,
-  "wall_s": 752.7,
-  "evals": 335,
-  "stop": "stagnation",
+  "barrier_kBT": 258.49,
+  "wall_s": 481.2,
+  "evals": 112,
+  "stop": "failed",
   "profile_kBT": [
    0.0,
-   115.6,
-   186.0,
-   160.9,
-   328.4,
-   708.9,
-   782.3,
-   550.4,
-   281.8,
-   168.7,
-   312.4,
-   450.2,
-   430.4,
-   233.1,
-   78.5,
-   201.5,
-   214.5,
-   127.8,
+   13.0,
+   59.5,
+   112.5,
+   171.2,
+   231.1,
+   239.7,
+   201.1,
+   150.0,
+   111.8,
+   102.0,
+   124.9,
+   174.3,
+   231.4,
+   258.5,
+   214.1,
+   158.7,
+   65.3,
    0.0
   ]
  }

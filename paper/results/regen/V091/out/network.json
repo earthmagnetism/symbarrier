@@ -11,92 +11,194 @@
  },
  "family_energy_kT": {
   "0": 0.0,
-  "1": 19.74,
-  "2": 611.18,
-  "3": 531.95
+  "1": 0.51,
+  "2": 528.27,
+  "3": 461.95
  },
  "n_short_edges": 25,
+ "edges": [
+  [
+   0,
+   1
+  ],
+  [
+   0,
+   2
+  ],
+  [
+   0,
+   3
+  ],
+  [
+   0,
+   4
+  ],
+  [
+   0,
+   5
+  ],
+  [
+   0,
+   6
+  ],
+  [
+   0,
+   7
+  ],
+  [
+   1,
+   2
+  ],
+  [
+   1,
+   3
+  ],
+  [
+   1,
+   4
+  ],
+  [
+   1,
+   5
+  ],
+  [
+   1,
+   6
+  ],
+  [
+   1,
+   7
+  ],
+  [
+   2,
+   4
+  ],
+  [
+   2,
+   5
+  ],
+  [
+   2,
+   6
+  ],
+  [
+   2,
+   7
+  ],
+  [
+   3,
+   4
+  ],
+  [
+   3,
+   5
+  ],
+  [
+   3,
+   6
+  ],
+  [
+   3,
+   7
+  ],
+  [
+   4,
+   6
+  ],
+  [
+   4,
+   7
+  ],
+  [
+   5,
+   6
+  ],
+  [
+   5,
+   7
+  ]
+ ],
  "n_classes": 13,
  "n_new_paths": 0,
  "missing_classes": [],
  "n_network_edges": 25,
- "minimax_m0_to_minus_m0_kT": 743.0,
+ "minimax_m0_to_minus_m0_kT": 700.78,
  "escape_barrier_by_family_kT": {
-  "0": 370.0,
-  "1": 350.27,
-  "2": 104.26,
-  "3": 91.6
+  "0": 358.8,
+  "1": 358.28,
+  "2": 125.82,
+  "3": 119.4
  },
  "hops": {
   "0-1": {
    "reused": true,
    "n_bounds": 3,
-   "saddle_E_kT": 747.15
+   "saddle_E_kT": 703.39
   },
   "0-2": {
    "reused": true,
    "n_bounds": 2,
-   "saddle_E_kT": 370.0
+   "saddle_E_kT": 1023.85
   },
   "0-3": {
    "reused": true,
    "n_bounds": 2,
-   "saddle_E_kT": 1358.75
+   "saddle_E_kT": 358.8
   },
   "0-4": {
    "reused": true,
    "n_bounds": 2,
-   "saddle_E_kT": 1173.65
+   "saddle_E_kT": 971.0
   },
   "0-5": {
    "reused": true,
    "n_bounds": 2,
-   "saddle_E_kT": 1126.76
+   "saddle_E_kT": 1139.74
   },
   "0-6": {
    "reused": true,
    "n_bounds": 1,
-   "saddle_E_kT": 623.55
+   "saddle_E_kT": 700.78
   },
   "0-7": {
    "reused": true,
    "n_bounds": 1,
-   "saddle_E_kT": 743.0
+   "saddle_E_kT": 581.35
   },
   "2-4": {
    "reused": true,
    "n_bounds": 2,
-   "saddle_E_kT": 715.44
+   "saddle_E_kT": 654.09
   },
   "2-5": {
    "reused": true,
    "n_bounds": 2,
-   "saddle_E_kT": 778.84
+   "saddle_E_kT": 716.54
   },
   "2-6": {
    "reused": true,
    "n_bounds": 1,
-   "saddle_E_kT": 1094.87
+   "saddle_E_kT": 938.33
   },
   "2-7": {
    "reused": true,
    "n_bounds": 1,
-   "saddle_E_kT": 1300.63
+   "saddle_E_kT": 1050.57
   },
   "4-6": {
    "reused": true,
    "n_bounds": 1,
-   "saddle_E_kT": 2718.65
+   "saddle_E_kT": 2613.67
   },
   "4-7": {
    "reused": true,
    "n_bounds": 1,
-   "saddle_E_kT": 2808.98
+   "saddle_E_kT": 2295.43
   }
  },
  "timing": {
-  "bookkeeping_s": 4.47,
-  "relax_s": 3.0,
+  "bookkeeping_s": 1.41,
+  "relax_s": 0.7,
   "paths_s": 0.0
  }
 }

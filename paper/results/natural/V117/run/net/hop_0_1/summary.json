@@ -4,7 +4,7 @@
  "max_evals": 1000,
  "end": "V117/run/net/node1_r.dat",
  "wall_s": 739.9,
- "barrier_kBT": 659.88,
+ "barrier_kBT": 659.87,
  "saddle_image": 10,
  "profile_kBT": [
   0.0,
@@ -29,5 +29,6 @@
  ],
  "path_evals_by_stage": {
   "neb": 130
- }
+ },
+ "max_neighbour_rms_deg": 12.166
 }

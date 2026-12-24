@@ -31,8 +31,18 @@ from merrill_diag import read_tec, rodrigues, tet_geometry, helicity  # noqa: E4
 from merrill_runner import P1Interpolator  # noqa: E402
 
 KBT = 1.380649e-23 * 300.0
+
+# MERRILL's minimiser stops when the energy changes by less than FTolerance over 13 evaluations; the default
+# (1e-8) can stop a slowly descending state far from a minimum. Every relaxation uses 1e-11 and is restarted once.
+TIGHT = "Set: FTolerance = 1e-11"
+
+
+def relaxed(write, cap=20000):
+    """Minimise, restart the minimiser once (at most 3000 evaluations) and write the result."""
+    return ["Minimize", "Set: MaxEnergyEvaluations = 3000", "Minimize", f"Set: MaxEnergyEvaluations = {cap}",
+            f"WriteMagnetization: filename={write}"]
 HEAD = lambda mesh: ["Set: MaxMeshNumber = 1", f"ReadMesh: mesh=1, filename={mesh}",
-                     "Set: MaxEnergyEvaluations = 20000", "Material: Type=Magnetite, TempC=20", "ConjugateGradient"]
+                     "Set: MaxEnergyEvaluations = 20000", "Material: Type=Magnetite, TempC=20", "ConjugateGradient", TIGHT]
 
 
 def rot_a_to_b(a, b):
@@ -90,7 +100,7 @@ def main():
     lines = HEAD(mname)
     for tag, m in cands.items():
         np.savetxt(wd / f"cand_{tag}.dat", np.hstack([c, m]), fmt="%.10e")
-        lines += [f"ReadMagnetization: filename=cand_{tag}.dat", "Minimize", f"WriteMagnetization: filename=gs_{tag}"]
+        lines += [f"ReadMagnetization: filename=cand_{tag}.dat"] + relaxed(f"gs_{tag}")
     res["gs_search_s"] = round(run(mbin, wd, "gs", lines), 1)
     tags = list(cands)
     el = HEAD(mname) + [f"Set: PathN = {len(tags)}"]

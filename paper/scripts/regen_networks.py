@@ -9,13 +9,16 @@ from symbarrier.workflow import run_network
 from cache_from_merrill import build
 
 N = f"{RUNS}/natural"
-RUNS = [("V092", "run", "V092_mesh.pat", [], []), ("V092_rot1", "run_rot1", "V092_rot1.pat", [], []),
+GRAINS = [("V092", "run", "V092_mesh.pat", [], []), ("V092_rot1", "run_rot1", "V092_rot1.pat", [], []),
         ("V092_rot2", "run_rot2", "V092_rot2.pat", [], []), ("V117", "run", "V117_mesh.pat", [], []),
         ("V117_rot1", "run_rot1", "V117_rot1.pat", [], []),
         ("V116", "run", "V116_mesh.pat", [f"{RUNS}/V116_explore/out/families.npy:3"], [f"{RUNS}/V116_explore"]),
-        ("V091", "run", "V091_mesh.pat", [f"{N}/V091/run/net/split_0_1_10_r.dat"], [f"{RUNS}/V091_explore", f"{RUNS}/V091_warm"])]
+        ("V091", "run", "V091_mesh.pat", [f"{RUNS}/V091_explore/out/families.npy:3"], [f"{RUNS}/V091_explore"])]
+only = sys.argv[1:]
 summary = []
-for name, rd, mesh, extra_fams, extra_dirs in RUNS:
+for name, rd, mesh, extra_fams, extra_dirs in GRAINS:
+    if only and name not in only:
+        continue
     g = name.split("_")[0]
     net_dir = f"{N}/{g}/{rd}/net"
     be = MerrillBackend(MERRILL, f"{net_dir}/{mesh}", f"{RUNS}/regen/{name}")
@@ -38,4 +41,4 @@ for name, rd, mesh, extra_fams, extra_dirs in RUNS:
            "family_energy_kT": r["family_energy_kT"], "reversal_kT": r["minimax_m0_to_minus_m0_kT"], "escape_kT": r["escape_barrier_by_family_kT"]}
     print(json.dumps(row, default=float), flush=True)
     summary.append(row)
-json.dump(summary, open(f"{RUNS}/regen/summary.json", "w"), indent=1, default=float)
+json.dump(summary, open(f"{RUNS}/regen/summary{'_' + '_'.join(only) if only else ''}.json", "w"), indent=1, default=float)

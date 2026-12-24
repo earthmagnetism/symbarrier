@@ -28,7 +28,7 @@ def run_network(backend, seeds, outdir=None, K=4, K_cross=2, split_kT=2.0, prope
     seeds  list of relaxed states (arrays (n, 3)); seeds[0] is m0.
     cache  list of earlier paths, each {"start", "end", "saddle_abs_kT"} (from a previous call, or any other band,
            e.g. a repeated or transferred path). A class whose orbit contains a cached pair is not recomputed and takes
-           the lowest cached saddle (every path maximum is an upper bound). The list is extended in place.
+           the lowest cached path maximum. The list is extended in place.
     Returns a dict (JSON-serialisable except for the keys 'paths' and 'split_candidates')."""
     t0 = time.time()
     cache = [] if cache is None else cache
@@ -48,7 +48,7 @@ def run_network(backend, seeds, outdir=None, K=4, K_cross=2, split_kT=2.0, prope
         a, b = _match(c["start"], nodes, w, tol_deg), _match(c["end"], nodes, w, tol_deg)
         if a is not None and b is not None and a != b:
             cached_pair.setdefault(tuple(sorted((a, b))), []).append(k)
-    # every stored path is an upper bound on its edge, so it always enters the edge set
+    # every stored path is a valid path for its edge, so it always enters the edge set
     always = ([(m0, neg)] if include_direct_edge else []) + list(cached_pair)
     edges = net.short_edge_graph(D, fam, K, K_cross, always=always)
     classes, orbit = net.edge_classes(edges, perm)
@@ -67,7 +67,7 @@ def run_network(backend, seeds, outdir=None, K=4, K_cross=2, split_kT=2.0, prope
     t1 = time.time()
     for r in classes:
         hits = [k for p in orbit[r] for k in cached_pair.get(p, [])]
-        if hits:  # every earlier path between images of this pair is an upper bound; keep the lowest
+        if hits:  # every earlier path between images of this pair is a valid path; keep the lowest maximum
             saddle[r] = min(cache[k]["saddle_abs_kT"] for k in hits) - Es.min()
             hops[f"{r[0]}-{r[1]}"] = {"reused": True, "n_bounds": len(hits), "saddle_E_kT": round(saddle[r], 2)}
             continue

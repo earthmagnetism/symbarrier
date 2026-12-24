@@ -5,7 +5,7 @@
  "n_nodes": 4,
  "family_energy_kBT": {
   "0": 0.0,
-  "1": 21.1
+  "1": 21.08
  },
  "nodes_per_family": {
   "0": 2,
@@ -19,12 +19,12 @@
  "endpoint_relax_shift_deg_max": 0.03,
  "minus_m0_node": 1,
  "minus_m0_match_deg": 0.0,
- "minimax_m0_to_minus_m0_kBT": 650.54,
+ "minimax_m0_to_minus_m0_kBT": 650.5,
  "hops": {
   "0-1": {
-   "saddle_E_kBT": 650.54,
-   "barrier_from_a": 650.54,
-   "barrier_from_b": 650.54,
+   "saddle_E_kBT": 650.5,
+   "barrier_from_a": 650.5,
+   "barrier_from_b": 650.5,
    "stop": "failed",
    "evals": 110,
    "wall_s": 593.6,
@@ -35,16 +35,16 @@
   "0-2": {
    "saddle_E_kBT": 3112.11,
    "barrier_from_a": 3112.11,
-   "barrier_from_b": 3091.01,
+   "barrier_from_b": 3091.04,
    "stop": "stagnation",
    "evals": 142,
    "wall_s": 319.9,
    "interior_minima_images": []
   },
   "0-3": {
-   "saddle_E_kBT": 3287.28,
-   "barrier_from_a": 3287.28,
-   "barrier_from_b": 3266.18,
+   "saddle_E_kBT": 3287.29,
+   "barrier_from_a": 3287.29,
+   "barrier_from_b": 3266.21,
    "stop": "failed",
    "evals": 105,
    "wall_s": 713.6,
@@ -55,9 +55,9 @@
    ]
   },
   "2-3": {
-   "saddle_E_kBT": 621.64,
-   "barrier_from_a": 600.54,
-   "barrier_from_b": 600.54,
+   "saddle_E_kBT": 621.61,
+   "barrier_from_a": 600.53,
+   "barrier_from_b": 600.53,
    "stop": "failed",
    "evals": 106,
    "wall_s": 500.4,
@@ -95,8 +95,8 @@
   }
  ],
  "escape_barrier_by_family_kBT": {
-  "0": 650.54,
-  "1": 600.54
+  "0": 650.5,
+  "1": 600.53
  },
  "timing": {
   "orbits_s": 4.9,

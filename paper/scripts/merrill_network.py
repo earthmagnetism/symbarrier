@@ -13,7 +13,7 @@ Symmetry-reduced barrier network over several LEM families (MERRILL v2.2.1).
   6. split    : an interior image of a band that lies > SPLIT_KBT below both neighbours and is a local
                 minimum of the profile is relaxed; if it is a new state it is reported (and, with
                 ITERATE=1, added as a new seed family for a second pass).
-  7. network  : minimax barrier m0 -> -m0 (upper bound by the mountain-pass property), escape barrier of
+  7. network  : minimax barrier m0 -> -m0 (lowest path maximum over the network), escape barrier of
                 every family, Arrhenius rate matrix k_ab = f0 exp(-(E_s - E_a)/kT), f0 = 1e9 s^-1, T = 300 K.
 
 Usage: merrill_network.py <merrill_bin> <mesh.pat> <workdir> <m0.dat> [seed2.dat ...]
@@ -39,13 +39,23 @@ from merrill_diag import read_tec, ang_deg, tet_geometry, node_weights  # noqa: 
 from merrill_runner import P1Interpolator  # noqa: E402
 
 KBT = 1.380649e-23 * 300.0
+
+# MERRILL's minimiser stops when the energy changes by less than FTolerance over 13 evaluations; the default
+# (1e-8) can stop a slowly descending state far from a minimum. Every relaxation uses 1e-11 and is restarted once.
+TIGHT = "Set: FTolerance = 1e-11"
+
+
+def relaxed(write, cap=20000):
+    """Minimise, restart the minimiser once (at most 3000 evaluations) and write the result."""
+    return ["Minimize", "Set: MaxEnergyEvaluations = 3000", "Minimize", f"Set: MaxEnergyEvaluations = {cap}",
+            f"WriteMagnetization: filename={write}"]
 F0 = 1e9
 RUNNER = str(HERE / "merrill_runner.py")
 
 
 def head(mesh):
     return ["Set: MaxMeshNumber = 1", f"ReadMesh: mesh=1, filename={mesh}", "Set: MaxEnergyEvaluations = 20000",
-            "Material: Type=Magnetite, TempC=20", "ConjugateGradient"]
+            "Material: Type=Magnetite, TempC=20", "ConjugateGradient", TIGHT]
 
 
 def merrill(mbin, wd, name, lines):
@@ -152,7 +162,7 @@ def main():
     lines = head(mname)
     for a in ends:
         np.savetxt(wd / f"node{a}.dat", np.hstack([c, nodes[a]]), fmt="%.10e")
-        lines += [f"ReadMagnetization: filename=node{a}.dat", "Minimize", f"WriteMagnetization: filename=node{a}_r"]
+        lines += [f"ReadMagnetization: filename=node{a}.dat"] + relaxed(f"node{a}_r")
     t1 = time.time()
     merrill(mbin, wd, "relax", lines)
     timing["relax_s"] = round(time.time() - t1, 1)
@@ -195,7 +205,7 @@ def main():
         for i in h["interior_minima_images"]:
             f = f"split_{a}_{b}_{i}"
             np.savetxt(wd / f"{f}.dat", np.hstack([c, path[i - 1]]), fmt="%.10e")
-            merrill(mbin, wd, f, head(mname) + [f"ReadMagnetization: filename={f}.dat", "Minimize", f"WriteMagnetization: filename={f}_r"])
+            merrill(mbin, wd, f, head(mname) + [f"ReadMagnetization: filename={f}.dat"] + relaxed(f"{f}_r"))
             ms = L(wd / f"{f}_r.dat")
             dmin = min(d(ms, s) for s in nodes)
             new_states.append({"hop": key, "image": i, "rms_to_nearest_node_deg": round(dmin, 1), "new": bool(dmin >= 5.0),

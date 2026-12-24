@@ -24,6 +24,16 @@ from merrill_runner import P1Interpolator  # noqa: E402
 
 KBT = 1.380649e-23 * 300.0
 
+# MERRILL's minimiser stops when the energy changes by less than FTolerance over 13 evaluations; the default
+# (1e-8) can stop a slowly descending state far from a minimum. Every relaxation uses 1e-11 and is restarted once.
+TIGHT = "Set: FTolerance = 1e-11"
+
+
+def relaxed(write, cap=20000):
+    """Minimise, restart the minimiser once (at most 3000 evaluations) and write the result."""
+    return ["Minimize", "Set: MaxEnergyEvaluations = 3000", "Minimize", f"Set: MaxEnergyEvaluations = {cap}",
+            f"WriteMagnetization: filename={write}"]
+
 
 def main():
     mbin, mesh, m0file, wd, n = sys.argv[1], sys.argv[2], sys.argv[3], Path(sys.argv[4]), int(sys.argv[5])
@@ -31,10 +41,10 @@ def main():
     shutil.copy(mesh, wd / Path(mesh).name)
     shutil.copy(m0file, wd / "m0.dat")
     head = ["Set: MaxMeshNumber = 1", f"ReadMesh: mesh=1, filename={Path(mesh).name}",
-            "Set: MaxEnergyEvaluations = 20000", "Material: Type=Magnetite, TempC=20", "ConjugateGradient"]
+            "Set: MaxEnergyEvaluations = 20000", "Material: Type=Magnetite, TempC=20", "ConjugateGradient", TIGHT]
     lines = list(head)
     for k in range(n):
-        lines += ["Randomize: type=all", "Minimize", f"WriteMagnetization: filename=rand{k:03d}"]
+        lines += ["Randomize: type=all"] + relaxed(f"rand{k:03d}")
     (wd / "rand.mscr").write_text("\n".join(lines + ["End"]) + "\n")
     t0 = time.time()
     with open(wd / "rand.log", "w") as lf:

@@ -1,237 +1,245 @@
 {
  "hops": {
   "0-1": {
-   "saddle_E_kT": 1854.5,
-   "barrier_from_a": 1854.5,
-   "barrier_from_b": 1854.5,
-   "profile_kT": [
-    0.0,
-    382.68,
-    382.85,
-    291.44,
-    1322.61,
-    1470.59,
-    1481.15,
-    1430.28,
-    930.78,
-    1654.3,
-    1835.87,
-    1854.5,
-    1783.53,
-    1587.84,
-    1024.82,
-    337.47,
-    405.28,
-    405.28,
-    0.0
-   ],
-   "interior_minima": [
-    3,
-    8,
-    15
-   ],
-   "info": {
-    "stop": "stagnation",
-    "evals": 173,
-    "solver": "MERRILL PathMinimize"
-   }
+   "reused": true,
+   "n_bounds": 1,
+   "saddle_E_kT": 703.39
   },
   "0-2": {
-   "saddle_E_kT": 370.0,
-   "barrier_from_a": 370.0,
-   "barrier_from_b": 350.27,
+   "reused": true,
+   "n_bounds": 1,
+   "saddle_E_kT": 2191.98
+  },
+  "0-3": {
+   "reused": true,
+   "n_bounds": 1,
+   "saddle_E_kT": 358.8
+  },
+  "0-4": {
+   "reused": true,
+   "n_bounds": 1,
+   "saddle_E_kT": 1221.85
+  },
+  "0-5": {
+   "reused": true,
+   "n_bounds": 1,
+   "saddle_E_kT": 1139.74
+  },
+  "0-6": {
+   "saddle_E_kT": 700.78,
+   "max_neighbour_rms_deg": 6.5,
+   "barrier_from_a": 700.78,
+   "barrier_from_b": 238.83,
    "profile_kT": [
     0.0,
-    11.66,
-    43.6,
-    90.14,
-    146.32,
-    205.81,
-    262.58,
-    312.07,
-    349.36,
-    369.61,
-    370.0,
-    347.33,
-    304.52,
-    247.92,
-    185.33,
-    124.52,
-    72.39,
-    35.1,
-    19.74
+    23.29,
+    90.33,
+    192.81,
+    315.5,
+    434.82,
+    538.16,
+    618.6,
+    673.13,
+    700.78,
+    700.06,
+    672.74,
+    629.29,
+    582.24,
+    539.54,
+    505.37,
+    481.29,
+    466.96,
+    461.95
    ],
    "interior_minima": [],
    "info": {
-    "stop": "stagnation",
-    "evals": 198,
+    "stop": "failed",
+    "evals": 110,
     "solver": "MERRILL PathMinimize"
    }
   },
-  "0-3": {
-   "saddle_E_kT": 1358.76,
-   "barrier_from_a": 1358.76,
-   "barrier_from_b": 1339.02,
+  "0-7": {
+   "saddle_E_kT": 581.35,
+   "max_neighbour_rms_deg": 6.5,
+   "barrier_from_a": 581.35,
+   "barrier_from_b": 119.4,
    "profile_kT": [
     0.0,
-    1216.35,
-    1215.29,
-    1214.11,
-    1210.91,
-    1208.59,
-    1212.15,
-    1211.94,
-    1216.93,
-    1218.51,
-    1260.68,
-    1354.4,
-    1356.16,
-    1355.93,
-    1356.56,
-    1357.05,
-    1358.17,
-    1358.76,
-    19.74
+    24.85,
+    85.48,
+    146.48,
+    181.33,
+    259.4,
+    370.57,
+    472.8,
+    542.16,
+    577.48,
+    581.35,
+    567.33,
+    547.58,
+    527.64,
+    508.24,
+    490.52,
+    476.15,
+    465.96,
+    461.95
    ],
-   "interior_minima": [
-    5
-   ],
+   "interior_minima": [],
    "info": {
-    "stop": "stagnation",
-    "evals": 258,
-    "solver": "MERRILL PathMinimize"
-   }
-  },
-  "0-4": {
-   "saddle_E_kT": 1190.04,
-   "barrier_from_a": 1190.04,
-   "barrier_from_b": 578.85,
-   "profile_kT": [
-    0.0,
-    1084.44,
-    1110.3,
-    1140.94,
-    1169.77,
-    1189.2,
-    1190.04,
-    1189.46,
-    1177.21,
-    1189.05,
-    1188.17,
-    1183.22,
-    1186.78,
-    1186.68,
-    1186.69,
-    1182.6,
-    1180.46,
-    1177.92,
-    611.18
-   ],
-   "interior_minima": [
-    8,
-    11
-   ],
-   "info": {
-    "stop": "stagnation",
-    "evals": 430,
-    "solver": "MERRILL PathMinimize"
-   }
-  },
-  "0-5": {
-   "saddle_E_kT": 1126.77,
-   "barrier_from_a": 1126.77,
-   "barrier_from_b": 515.58,
-   "profile_kT": [
-    0.0,
-    805.5,
-    899.54,
-    955.57,
-    987.64,
-    1005.14,
-    1009.83,
-    975.18,
-    1047.82,
-    1102.85,
-    1123.89,
-    1126.77,
-    1125.48,
-    1126.65,
-    1126.57,
-    1036.0,
-    953.0,
-    861.79,
-    611.18
-   ],
-   "interior_minima": [
-    7
-   ],
-   "info": {
-    "stop": "stagnation",
-    "evals": 875,
+    "stop": "failed",
+    "evals": 106,
     "solver": "MERRILL PathMinimize"
    }
   },
   "2-4": {
-   "saddle_E_kT": 715.44,
-   "barrier_from_a": 695.71,
-   "barrier_from_b": 104.26,
+   "reused": true,
+   "n_bounds": 1,
+   "saddle_E_kT": 654.09
+  },
+  "2-5": {
+   "reused": true,
+   "n_bounds": 1,
+   "saddle_E_kT": 716.63
+  },
+  "2-6": {
+   "saddle_E_kT": 938.33,
+   "max_neighbour_rms_deg": 8.6,
+   "barrier_from_a": 937.82,
+   "barrier_from_b": 476.38,
    "profile_kT": [
-    19.74,
-    44.89,
-    116.72,
-    225.93,
-    348.8,
-    466.05,
-    572.72,
-    657.65,
-    693.92,
-    707.9,
-    715.44,
-    710.68,
-    701.81,
-    691.69,
-    678.19,
-    660.02,
-    637.98,
-    618.97,
-    611.18
+    0.51,
+    122.51,
+    365.76,
+    612.27,
+    786.99,
+    868.68,
+    872.45,
+    896.71,
+    932.3,
+    938.33,
+    929.52,
+    937.84,
+    937.82,
+    922.27,
+    912.72,
+    831.73,
+    690.78,
+    539.9,
+    461.95
    ],
-   "interior_minima": [],
+   "interior_minima": [
+    10
+   ],
    "info": {
-    "stop": "failed",
-    "evals": 111,
+    "stop": "stagnation",
+    "evals": 775,
     "solver": "MERRILL PathMinimize"
    }
   },
-  "2-5": {
-   "saddle_E_kT": 778.84,
-   "barrier_from_a": 759.1,
-   "barrier_from_b": 167.66,
+  "2-7": {
+   "saddle_E_kT": 1050.57,
+   "max_neighbour_rms_deg": 42.2,
+   "barrier_from_a": 1050.06,
+   "barrier_from_b": 588.62,
    "profile_kT": [
-    19.74,
-    37.78,
-    93.79,
-    184.58,
-    302.8,
-    433.21,
-    556.0,
-    655.25,
-    725.62,
-    766.1,
-    778.84,
-    769.39,
-    745.18,
-    713.81,
-    681.6,
-    652.85,
-    630.39,
-    616.1,
-    611.18
+    0.51,
+    965.9,
+    966.03,
+    966.04,
+    965.36,
+    968.19,
+    967.9,
+    950.31,
+    1018.17,
+    1012.59,
+    1032.32,
+    1050.57,
+    1019.11,
+    1038.6,
+    1026.99,
+    1004.43,
+    999.8,
+    996.86,
+    461.95
+   ],
+   "interior_minima": [
+    7,
+    9,
+    12
+   ],
+   "info": {
+    "stop": "stagnation",
+    "evals": 388,
+    "solver": "MERRILL PathMinimize"
+   }
+  },
+  "4-6": {
+   "saddle_E_kT": 2613.67,
+   "max_neighbour_rms_deg": 15.6,
+   "barrier_from_a": 2085.41,
+   "barrier_from_b": 2151.72,
+   "profile_kT": [
+    528.27,
+    558.04,
+    2613.67,
+    1458.37,
+    592.72,
+    503.04,
+    591.1,
+    680.69,
+    699.31,
+    582.74,
+    316.3,
+    44.48,
+    48.03,
+    367.86,
+    571.87,
+    592.15,
+    545.62,
+    561.23,
+    461.95
+   ],
+   "interior_minima": [
+    5,
+    11,
+    16
+   ],
+   "info": {
+    "stop": "failed",
+    "evals": 106,
+    "solver": "MERRILL PathMinimize"
+   }
+  },
+  "4-7": {
+   "saddle_E_kT": 2295.43,
+   "max_neighbour_rms_deg": 4.2,
+   "barrier_from_a": 1767.16,
+   "barrier_from_b": 1833.47,
+   "profile_kT": [
+    528.27,
+    531.49,
+    539.06,
+    575.83,
+    920.47,
+    1281.64,
+    1511.44,
+    1546.62,
+    1562.11,
+    2042.67,
+    2295.43,
+    1952.8,
+    1485.7,
+    1132.72,
+    871.43,
+    681.3,
+    553.64,
+    485.65,
+    461.95
    ],
    "interior_minima": [],
    "info": {
     "stop": "failed",
-    "evals": 112,
+    "evals": 134,
     "solver": "MERRILL PathMinimize"
    }
   }
@@ -243,20 +251,41 @@
    "n_nodes": 6,
    "n_classes": 7,
    "n_new_paths": 7,
-   "n_split_candidates": 7,
-   "n_new_families": 0,
-   "minimax_kT": 778.84,
+   "n_split_candidates": 4,
+   "n_new_families": 1,
+   "minimax_kT": 703.39,
    "escape_kT": {
-    "0": 370.0,
-    "1": 350.27,
-    "2": 104.26
+    "0": 358.8,
+    "1": 358.28,
+    "2": 125.82
    },
    "timing": {
-    "bookkeeping_s": 2.36,
-    "relax_s": 6.3,
-    "paths_s": 3508.1
+    "bookkeeping_s": 1.13,
+    "relax_s": 5.6,
+    "paths_s": 3212.2
+   }
+  },
+  {
+   "round": 2,
+   "n_families": 4,
+   "n_nodes": 8,
+   "n_classes": 13,
+   "n_new_paths": 6,
+   "n_split_candidates": 7,
+   "n_new_families": 0,
+   "minimax_kT": 700.78,
+   "escape_kT": {
+    "0": 358.8,
+    "1": 358.28,
+    "2": 125.82,
+    "3": 119.4
+   },
+   "timing": {
+    "bookkeeping_s": 1.29,
+    "relax_s": 8.4,
+    "paths_s": 2556.6
    }
   }
  ],
- "wall_s": 3701.5077459812164
+ "wall_s": 6252.873963594437
 }

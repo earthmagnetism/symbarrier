@@ -6,8 +6,8 @@ Cross-map a converged FD band into MERRILL (prism alignment).
 
 1. trilinear interpolation of every FD image (cell centres, box centred at 0) onto the MERRILL nodes;
 2. relax the two mapped endpoints in MERRILL (they become MERRILL minima);
-3. MERRILL energies of the path [relaxed end A, mapped interior images, relaxed end B]: its maximum is an
-   upper bound on the MERRILL barrier between those two minima (mountain-pass property, discrete path);
+3. MERRILL energies of the path [relaxed end A, mapped interior images, relaxed end B]: its maximum is the
+   MERRILL path maximum of the transferred path between those two minima;
 4. MERRILL PathMinimize from that path (19 images, 1000 evaluations).
 """
 import json
@@ -25,6 +25,16 @@ sys.path.insert(0, str(HERE))
 from merrill_diag import read_tec, ang_deg, tet_geometry, node_weights  # noqa: E402
 
 KBT = 1.380649e-23 * 300.0
+
+# MERRILL's minimiser stops when the energy changes by less than FTolerance over 13 evaluations; the default
+# (1e-8) can stop a slowly descending state far from a minimum. Every relaxation uses 1e-11 and is restarted once.
+TIGHT = "Set: FTolerance = 1e-11"
+
+
+def relaxed(write, cap=20000):
+    """Minimise, restart the minimiser once (at most 3000 evaluations) and write the result."""
+    return ["Minimize", "Set: MaxEnergyEvaluations = 3000", "Minimize", f"Set: MaxEnergyEvaluations = {cap}",
+            f"WriteMagnetization: filename={write}"]
 
 
 def main():
@@ -58,8 +68,8 @@ def main():
         imgs.append(m / np.linalg.norm(m, axis=1, keepdims=True))
     for k, m in enumerate(imgs):
         np.savetxt(wd / f"img_{k + 1:02d}.dat", np.hstack([c, m]), fmt="%.10e")
-    run("relax_ends", head + ["ReadMagnetization: filename=img_01.dat", "Minimize", "WriteMagnetization: filename=endA",
-                              f"ReadMagnetization: filename=img_{nimg:02d}.dat", "Minimize", "WriteMagnetization: filename=endB"])
+    run("relax_ends", head + [TIGHT, "ReadMagnetization: filename=img_01.dat"] + relaxed("endA")
+        + [f"ReadMagnetization: filename=img_{nimg:02d}.dat"] + relaxed("endB"))
     L = lambda f: (lambda a: a[:, 3:6] / np.linalg.norm(a[:, 3:6], axis=1, keepdims=True))(np.loadtxt(f))
     shiftA, shiftB = d(L(wd / "endA.dat"), imgs[0]), d(L(wd / "endB.dat"), imgs[-1])
     files = ["endA.dat"] + [f"img_{k + 1:02d}.dat" for k in range(1, nimg - 1)] + ["endB.dat"]

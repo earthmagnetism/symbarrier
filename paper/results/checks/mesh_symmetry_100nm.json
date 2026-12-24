@@ -1,0 +1,45 @@
+{
+  "nodes": 1909,
+  "tetrahedra": 10152,
+  "operations_with_symmetric_nodes": 48,
+  "operations_preserving_connectivity": 1,
+  "min_fraction_tetrahedra_preserved": 0.991725768321513,
+  "route_copies_kBT300": [
+    {
+      "first_segment": 1,
+      "anchor_peak": 47.393138346192984,
+      "start": 0.0,
+      "end": 47.38093009210342
+    },
+    {
+      "first_segment": 20,
+      "anchor_peak": 47.87349109585356,
+      "start": 47.67591870878585,
+      "end": 0.13188600706359593
+    },
+    {
+      "first_segment": 39,
+      "anchor_peak": 47.42284900362021,
+      "start": 0.12364192733499256,
+      "end": 47.216093603201074
+    },
+    {
+      "first_segment": 58,
+      "anchor_peak": 47.38325364972044,
+      "start": 47.193076763777334,
+      "end": -0.09538272795440517
+    },
+    {
+      "first_segment": 77,
+      "anchor_peak": 47.07864564889395,
+      "start": -0.08419523552602012,
+      "end": 46.868483525356055
+    },
+    {
+      "first_segment": 96,
+      "anchor_peak": 47.067254781724394,
+      "start": 46.87174532057023,
+      "end": 0.2822899860620527
+    }
+  ]
+}

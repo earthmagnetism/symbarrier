@@ -29,5 +29,6 @@
  ],
  "path_evals_by_stage": {
   "neb": 131
- }
+ },
+ "max_neighbour_rms_deg": 11.426
 }

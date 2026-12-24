@@ -1,0 +1,33 @@
+{
+ "mode": "default",
+ "arg": "-",
+ "max_evals": 1000,
+ "end": "runs/NET100_tight/node7_r.dat",
+ "wall_s": 45.5,
+ "barrier_kBT": 47.45,
+ "saddle_image": 10,
+ "profile_kBT": [
+  0.0,
+  2.2,
+  8.5,
+  17.4,
+  27.1,
+  35.7,
+  42.0,
+  45.5,
+  47.0,
+  47.4,
+  47.2,
+  45.9,
+  42.6,
+  36.5,
+  28.0,
+  18.4,
+  9.6,
+  3.4,
+  1.2
+ ],
+ "path_evals_by_stage": {
+  "neb": 119
+ }
+}

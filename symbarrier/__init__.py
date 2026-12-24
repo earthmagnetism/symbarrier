@@ -1,4 +1,4 @@
-"""symbarrier: symmetry quotient networks and verifiable upper bounds for energy barriers in micromagnetic grain models,
+"""symbarrier: symmetry quotient networks for energy barriers in micromagnetic grain models,
 on any solver behind a four-operation interface.
 
 Modules
@@ -9,4 +9,4 @@ Modules
   backends  solver interface; MerrillBackend (FE) and MagnumNPBackend (FD, GNEB-FIRE)
   workflow  run_network (Algorithm 1) and explore (Algorithm 2, adaptive closure with path reuse)
 """
-__version__ = "1.0.1"
+__version__ = "1.0.2"

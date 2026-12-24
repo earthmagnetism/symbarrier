@@ -4,20 +4,20 @@
   "n_families": 4,
   "n_nodes": 8,
   "n_classes": 13,
-  "n_new_paths": 6,
-  "n_split_candidates": 5,
+  "n_new_paths": 0,
+  "n_split_candidates": 0,
   "n_new_families": 0,
-  "minimax_kT": 743.0,
+  "minimax_kT": 700.65,
   "escape_kT": {
-   "0": 370.0,
-   "1": 350.27,
-   "2": 104.26,
-   "3": 91.61
+   "0": 353.58,
+   "1": 353.07,
+   "2": 125.78,
+   "3": 119.06
   },
   "timing": {
-   "bookkeeping_s": 2.64,
-   "relax_s": 38.1,
-   "paths_s": 2159.2
+   "bookkeeping_s": 1.23,
+   "relax_s": 0.6,
+   "paths_s": 0.0
   }
  }
 ]

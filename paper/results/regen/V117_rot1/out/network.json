@@ -19,7 +19,7 @@
  "minimax_m0_to_minus_m0_kT": 734.17,
  "escape_barrier_by_family_kT": {
   "0": 734.17,
-  "1": 719.41
+  "1": 719.39
  },
  "hops": {
   "0-1": {
@@ -30,17 +30,17 @@
   "0-2": {
    "reused": true,
    "n_bounds": 1,
-   "saddle_E_kT": 2242.61
+   "saddle_E_kT": 2242.62
   },
   "0-3": {
    "reused": true,
    "n_bounds": 1,
-   "saddle_E_kT": 1991.46
+   "saddle_E_kT": 1991.47
   },
   "2-3": {
    "reused": true,
    "n_bounds": 1,
-   "saddle_E_kT": 722.54
+   "saddle_E_kT": 722.52
   }
  },
  "timing": {

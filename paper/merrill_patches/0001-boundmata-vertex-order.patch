@@ -1,0 +1,13 @@
+--- a/src/data/Finite_Element_Matrices.f90	2026-11-29 14:48:46.717639176 +1100
++++ b/src/data/Finite_Element_Matrices.f90	2026-11-29 14:48:46.755625012 +1100
+@@ -836,9 +836,7 @@
+                ! sets tempval 
+             end if
+ 
+-            n(1) = TIL(el, p)
+-            n(2) = TIL(el, q)
+-            n(3) = TIL(el, r)
++            n(:) = [indexp1, indexp2, indexp3]  ! same vertex order as p1, p2, p3 passed to Lindholm
+             BA(NodeToBoundary(n(:)), bk) = BA(NodeToBoundary(n(:)), bk) &
+                                            + tempval(:)
+ 

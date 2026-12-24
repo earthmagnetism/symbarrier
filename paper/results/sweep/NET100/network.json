@@ -1,76 +1,61 @@
 {
  "n_shape_group": 48,
  "n_group_with_T": 96,
- "n_families": 3,
- "n_nodes": 52,
+ "n_families": 1,
+ "n_nodes": 16,
  "family_energy_kBT": {
-  "0": 0.0,
-  "1": 46.14,
-  "2": 111.39
+  "0": 0.0
  },
  "nodes_per_family": {
-  "0": 16,
-  "1": 24,
-  "2": 12
+  "0": 16
  },
  "K": 4,
  "K_CROSS": 2,
- "n_short_edges": 136,
- "n_edge_classes": 4,
- "n_edges_in_network": 152,
- "endpoint_relax_shift_deg_max": 0.28,
+ "n_short_edges": 33,
+ "n_edge_classes": 3,
+ "n_edges_in_network": 40,
+ "endpoint_relax_shift_deg_max": 0.06,
  "minus_m0_node": 1,
  "minus_m0_match_deg": 0.0,
- "minimax_m0_to_minus_m0_kBT": 47.39,
+ "minimax_m0_to_minus_m0_kBT": 47.45,
  "hops": {
+  "0-1": {
+   "saddle_E_kBT": 111.94,
+   "barrier_from_a": 111.94,
+   "barrier_from_b": 111.94,
+   "stop": "failed",
+   "evals": 105,
+   "wall_s": 60.9,
+   "interior_minima_images": []
+  },
+  "0-7": {
+   "saddle_E_kBT": 47.45,
+   "barrier_from_a": 47.45,
+   "barrier_from_b": 47.45,
+   "stop": "failed",
+   "evals": 105,
+   "wall_s": 45.9,
+   "interior_minima_images": []
+  },
   "0-15": {
-   "saddle_E_kBT": 2108.76,
-   "barrier_from_a": 2108.76,
-   "barrier_from_b": 2108.76,
+   "saddle_E_kBT": 2111.64,
+   "barrier_from_a": 2111.64,
+   "barrier_from_b": 2111.64,
    "stop": "failed",
-   "evals": 115,
-   "wall_s": 49.4,
-   "interior_minima_images": []
-  },
-  "0-21": {
-   "saddle_E_kBT": 47.39,
-   "barrier_from_a": 47.39,
-   "barrier_from_b": 1.25,
-   "stop": "failed",
-   "evals": 107,
-   "wall_s": 34.3,
-   "interior_minima_images": []
-  },
-  "0-42": {
-   "saddle_E_kBT": 113.91,
-   "barrier_from_a": 113.91,
-   "barrier_from_b": 2.52,
-   "stop": "failed",
-   "evals": 107,
-   "wall_s": 56.4,
-   "interior_minima_images": []
-  },
-  "16-47": {
-   "saddle_E_kBT": 133.65,
-   "barrier_from_a": 87.5,
-   "barrier_from_b": 22.25,
-   "stop": "failed",
-   "evals": 116,
-   "wall_s": 58.4,
+   "evals": 108,
+   "wall_s": 44.0,
    "interior_minima_images": []
   }
  },
  "split_states": [],
  "escape_barrier_by_family_kBT": {
-  "0": 47.39,
-  "1": 1.25,
-  "2": 2.52
+  "0": 47.45
  },
  "timing": {
-  "orbits_s": 85.6,
-  "relax_s": 5.2,
-  "hops_s": 198.5,
-  "total_s": 289.5
+  "orbits_s": 24.4,
+  "relax_s": 227.6,
+  "hops_s": 150.7,
+  "total_s": 402.8
  },
- "total_path_evals": 445
+ "total_path_evals": 318
 }

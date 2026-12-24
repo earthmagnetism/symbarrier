@@ -34,6 +34,16 @@ from merrill_runner import P1Interpolator  # noqa: E402
 
 RUNNER = str(Path(__file__).resolve().parent / "merrill_runner.py")
 
+# MERRILL's minimiser stops when the energy changes by less than FTolerance over 13 evaluations; the default
+# (1e-8) can stop a slowly descending state far from a minimum. Every relaxation uses 1e-11 and is restarted once.
+TIGHT = "Set: FTolerance = 1e-11"
+
+
+def relaxed(write, cap=20000):
+    """Minimise, restart the minimiser once (at most 3000 evaluations) and write the result."""
+    return ["Minimize", "Set: MaxEnergyEvaluations = 3000", "Minimize", f"Set: MaxEnergyEvaluations = {cap}",
+            f"WriteMagnetization: filename={write}"]
+
 
 def rotations():
     """Candidate elements: the 48 signed permutation matrices (O_h, the point group of cubic anisotropy
@@ -61,7 +71,7 @@ def main():
     t0 = time.time()
     # mesh topology: one MERRILL write of m0 gives a .tec with connectivity
     head = ["Set: MaxMeshNumber = 1", f"ReadMesh: mesh=1, filename={Path(mesh).name}",
-            "Set: MaxEnergyEvaluations = 20000", "Material: Type=Magnetite, TempC=20"] + [l for l in os.environ.get("EXTRA_MATERIAL", "").split(";") if l] + ["ConjugateGradient"]
+            "Set: MaxEnergyEvaluations = 20000", "Material: Type=Magnetite, TempC=20"] + [l for l in os.environ.get("EXTRA_MATERIAL", "").split(";") if l] + ["ConjugateGradient", TIGHT]
     shutil.copy(m0file, wd / "m0.dat")
     (wd / "topo.mscr").write_text("\n".join(head + ["ReadMagnetization: filename=m0.dat", "WriteMagnetization: filename=m0copy", "End"]) + "\n")
     subprocess.run([mbin, "topo.mscr"], cwd=wd, stdout=subprocess.DEVNULL, stderr=subprocess.STDOUT, check=True)
@@ -123,7 +133,7 @@ def main():
     lines = list(head)
     for cl, k in reps.items():
         np.savetxt(wd / f"rep{k}.dat", np.hstack([c, nodes[k]]), fmt="%.10e")
-        lines += [f"ReadMagnetization: filename=rep{k}.dat", "Minimize", f"WriteMagnetization: filename=rep{k}_relaxed"]
+        lines += [f"ReadMagnetization: filename=rep{k}.dat"] + relaxed(f"rep{k}_relaxed")
     (wd / "relax.mscr").write_text("\n".join(lines + ["End"]) + "\n")
     with open(wd / "relax.log", "w") as lf:
         subprocess.run([mbin, "relax.mscr"], cwd=wd, stdout=lf, stderr=subprocess.STDOUT, check=True)

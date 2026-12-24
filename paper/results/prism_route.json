@@ -1,0 +1,20 @@
+{
+ "saddle_above_m0_kBT": 888.88,
+ "residual_field_max_A_per_m": 29.3,
+ "lowest_hessian_eigenvalues_A_per_m": [
+  -3160.03,
+  9856.07,
+  23709.45
+ ],
+ "connected_state_energy_kBT": 97.19,
+ "rms_to_m0_deg": 19.7,
+ "rms_to_image_deg": 19.7,
+ "symmetry_match_deg": 0.0004,
+ "cell_nm": 5,
+ "merrill_h10_mapped_saddle_kBT": 847.15,
+ "merrill_source_bands_max_kBT": [
+  938.3,
+  1192.19
+ ],
+ "saddle_followed_from": "1192.19 band"
+}

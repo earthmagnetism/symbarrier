@@ -7,16 +7,16 @@
   "n_new_paths": 7,
   "n_split_candidates": 5,
   "n_new_families": 1,
-  "minimax_kT": 250.33,
+  "minimax_kT": 249.79,
   "escape_kT": {
-   "0": 134.95,
-   "1": 112.29,
-   "2": 142.87
+   "0": 134.01,
+   "1": 111.07,
+   "2": 142.6
   },
   "timing": {
-   "bookkeeping_s": 1.89,
-   "relax_s": 21.0,
-   "paths_s": 3345.7
+   "bookkeeping_s": 1.02,
+   "relax_s": 17.1,
+   "paths_s": 2849.4
   }
  },
  {
@@ -27,17 +27,17 @@
   "n_new_paths": 6,
   "n_split_candidates": 4,
   "n_new_families": 0,
-  "minimax_kT": 250.33,
+  "minimax_kT": 249.79,
   "escape_kT": {
-   "0": 134.95,
-   "1": 112.29,
-   "2": 142.87,
-   "3": 105.68
+   "0": 134.01,
+   "1": 111.07,
+   "2": 142.6,
+   "3": 106.54
   },
   "timing": {
-   "bookkeeping_s": 2.06,
-   "relax_s": 39.2,
-   "paths_s": 2925.6
+   "bookkeeping_s": 1.21,
+   "relax_s": 25.3,
+   "paths_s": 2455.9
   }
  }
 ]

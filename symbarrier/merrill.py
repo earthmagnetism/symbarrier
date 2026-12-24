@@ -48,9 +48,12 @@ class Merrill:
         return c, t
 
     def minimize(self, files_in, names_out, tag="relax"):
-        lines = []
+        # MERRILL's minimiser stops when the energy changes by less than FTolerance over 13 evaluations; the
+        # default (1e-8) can stop a slowly descending state far from a minimum. Use 1e-11 and restart once.
+        lines = ["Set: FTolerance = 1e-11"]
         for f, o in zip(files_in, names_out):
-            lines += [f"ReadMagnetization: filename={f}", "Minimize", f"WriteMagnetization: filename={o}"]
+            lines += [f"ReadMagnetization: filename={f}", "Minimize", "Set: MaxEnergyEvaluations = 3000", "Minimize",
+                      "Set: MaxEnergyEvaluations = 20000", f"WriteMagnetization: filename={o}"]
         self.run(tag, lines)
         return [f"{o}.dat" for o in names_out]
 

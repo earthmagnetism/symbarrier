@@ -1,0 +1,267 @@
+{
+ "protocol": "each archived state written after MERRILL Minimize was relaxed again from its stored configuration with FTolerance 1e-11 (1e-15 for the first items), at most 20000 evaluations, then restarted once; energies in kBT300",
+ "groups": {
+  "benchmarks": {
+   "states": 94,
+   "moved": 0,
+   "max_abs_dE_kBT": 0.093,
+   "max_shift_deg": 0.77,
+   "restart_max_abs_dE_kBT": 0.0021,
+   "moved_states": []
+  },
+  "merrill80": {
+   "states": 4,
+   "moved": 0,
+   "max_abs_dE_kBT": 0.0,
+   "max_shift_deg": 0.03,
+   "restart_max_abs_dE_kBT": 0.0,
+   "moved_states": []
+  },
+  "natural/V092": {
+   "states": 63,
+   "moved": 3,
+   "max_abs_dE_kBT": 1.453,
+   "max_shift_deg": 2.36,
+   "restart_max_abs_dE_kBT": 0.0006,
+   "moved_states": [
+    {
+     "dir": "natural/V092/run_rot2",
+     "state": "lem_upmp.dat",
+     "dE_kBT": -1.453,
+     "shift_deg": 2.36
+    },
+    {
+     "dir": "natural/V092/run_rot2",
+     "state": "lem_random7.dat",
+     "dE_kBT": -0.193,
+     "shift_deg": 0.86
+    },
+    {
+     "dir": "natural/V092/run_rot1",
+     "state": "lem_random0.dat",
+     "dE_kBT": -0.32,
+     "shift_deg": 2.14
+    }
+   ]
+  },
+  "natural/V117": {
+   "states": 39,
+   "moved": 3,
+   "max_abs_dE_kBT": 0.385,
+   "max_shift_deg": 1.41,
+   "restart_max_abs_dE_kBT": 0.0003,
+   "moved_states": [
+    {
+     "dir": "natural/V117/run",
+     "state": "lem_umpp.dat",
+     "dE_kBT": -0.101,
+     "shift_deg": 0.65
+    },
+    {
+     "dir": "natural/V117/run",
+     "state": "lem_random2.dat",
+     "dE_kBT": -0.149,
+     "shift_deg": 0.85
+    },
+    {
+     "dir": "natural/V117/run",
+     "state": "lem_random3.dat",
+     "dE_kBT": -0.385,
+     "shift_deg": 1.41
+    }
+   ]
+  },
+  "rank": {
+   "states": 21,
+   "moved": 0,
+   "max_abs_dE_kBT": 0.047,
+   "max_shift_deg": 0.92,
+   "restart_max_abs_dE_kBT": 0.0027,
+   "moved_states": []
+  },
+  "sweep/NET100": {
+   "states": 6,
+   "moved": 2,
+   "max_abs_dE_kBT": 111.546,
+   "max_shift_deg": 58.24,
+   "restart_max_abs_dE_kBT": 0.0024,
+   "moved_states": [
+    {
+     "dir": "sweep/NET100",
+     "state": "node16_r.dat",
+     "dE_kBT": -47.434,
+     "shift_deg": 38.3
+    },
+    {
+     "dir": "sweep/NET100",
+     "state": "node42_r.dat",
+     "dE_kBT": -111.546,
+     "shift_deg": 58.24
+    }
+   ]
+  },
+  "sweep/PRISM": {
+   "states": 13,
+   "moved": 5,
+   "max_abs_dE_kBT": 1024.277,
+   "max_shift_deg": 51.61,
+   "restart_max_abs_dE_kBT": 0.0007,
+   "moved_states": [
+    {
+     "dir": "sweep/PRISM",
+     "state": "gs_uniform110.dat",
+     "dE_kBT": -0.442,
+     "shift_deg": 1.19
+    },
+    {
+     "dir": "sweep/PRISM",
+     "state": "gs_vortex110.dat",
+     "dE_kBT": -1024.277,
+     "shift_deg": 51.61
+    },
+    {
+     "dir": "sweep/PRISM/sym",
+     "state": "rep2_relaxed.dat",
+     "dE_kBT": -0.139,
+     "shift_deg": 0.69
+    },
+    {
+     "dir": "sweep/PRISM/sym",
+     "state": "rep3_relaxed.dat",
+     "dE_kBT": -0.138,
+     "shift_deg": 0.68
+    },
+    {
+     "dir": "sweep/PRISM/sym",
+     "state": "rep4_relaxed.dat",
+     "dE_kBT": -0.174,
+     "shift_deg": 0.87
+    }
+   ]
+  },
+  "sweep/S080": {
+   "states": 14,
+   "moved": 0,
+   "max_abs_dE_kBT": 0.001,
+   "max_shift_deg": 0.09,
+   "restart_max_abs_dE_kBT": 0.0002,
+   "moved_states": []
+  },
+  "sweep/S100": {
+   "states": 17,
+   "moved": 3,
+   "max_abs_dE_kBT": 111.518,
+   "max_shift_deg": 58.31,
+   "restart_max_abs_dE_kBT": 0.0044,
+   "moved_states": [
+    {
+     "dir": "sweep/S100",
+     "state": "gs_uniform001.dat",
+     "dE_kBT": -111.518,
+     "shift_deg": 58.31
+    },
+    {
+     "dir": "sweep/S100",
+     "state": "gs_random0.dat",
+     "dE_kBT": -47.451,
+     "shift_deg": 38.37
+    },
+    {
+     "dir": "sweep/S100",
+     "state": "gs_random2.dat",
+     "dE_kBT": -0.162,
+     "shift_deg": 0.99
+    }
+   ]
+  },
+  "sweep/S120": {
+   "states": 17,
+   "moved": 1,
+   "max_abs_dE_kBT": 527.711,
+   "max_shift_deg": 59.64,
+   "restart_max_abs_dE_kBT": 0.0001,
+   "moved_states": [
+    {
+     "dir": "sweep/S120",
+     "state": "gs_uniform001.dat",
+     "dE_kBT": -527.711,
+     "shift_deg": 59.64
+    }
+   ]
+  },
+  "sweep/S150": {
+   "states": 17,
+   "moved": 0,
+   "max_abs_dE_kBT": 0.003,
+   "max_shift_deg": 0.05,
+   "restart_max_abs_dE_kBT": 0.0002,
+   "moved_states": []
+  },
+  "sweep/S180": {
+   "states": 9,
+   "moved": 2,
+   "max_abs_dE_kBT": 0.238,
+   "max_shift_deg": 0.29,
+   "restart_max_abs_dE_kBT": 0.0003,
+   "moved_states": [
+    {
+     "dir": "sweep/S180",
+     "state": "gs_vortex110.dat",
+     "dE_kBT": -0.174,
+     "shift_deg": 0.2
+    },
+    {
+     "dir": "sweep/S180",
+     "state": "gs_uniform111.dat",
+     "dE_kBT": -0.238,
+     "shift_deg": 0.29
+    }
+   ]
+  },
+  "sweep/S200": {
+   "states": 9,
+   "moved": 0,
+   "max_abs_dE_kBT": 0.002,
+   "max_shift_deg": 0.03,
+   "restart_max_abs_dE_kBT": 0.0002,
+   "moved_states": []
+  },
+  "sweep/S250": {
+   "states": 9,
+   "moved": 3,
+   "max_abs_dE_kBT": 0.658,
+   "max_shift_deg": 0.46,
+   "restart_max_abs_dE_kBT": 0.0001,
+   "moved_states": [
+    {
+     "dir": "sweep/S250",
+     "state": "gs_vortex110.dat",
+     "dE_kBT": -0.658,
+     "shift_deg": 0.46
+    },
+    {
+     "dir": "sweep/S250",
+     "state": "gs_uniform110.dat",
+     "dE_kBT": -0.205,
+     "shift_deg": 0.18
+    },
+    {
+     "dir": "sweep/S250",
+     "state": "gs_random0.dat",
+     "dE_kBT": -0.231,
+     "shift_deg": 0.28
+    }
+   ]
+  }
+ },
+ "total_states": 332,
+ "total_restart_checked": 424,
+ "restart_max_abs_dE_kBT": 0.0044,
+ "recomputed_in_full": [
+  "natural/V091",
+  "V091_explore",
+  "V091_warm",
+  "natural/V116",
+  "V116_explore"
+ ]
+}

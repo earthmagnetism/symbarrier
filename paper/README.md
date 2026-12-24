@@ -1,6 +1,6 @@
 # Reproducing the paper
 
-Scripts and stored results for *Symmetry quotient networks: automatic reduction and verifiable upper bounds for energy barriers in micromagnetic models of magnetic grains* (Computers & Geosciences, submitted).
+Scripts and stored results for *Symmetry quotient networks for computing micromagnetic transition barriers in magnetic grains* (Computers & Geosciences, submitted).
 
 ## Layout
 
@@ -31,23 +31,23 @@ python make_fig1_concept.py      # Fig. 1
 python make_fig2_scaling.py      # Fig. 2
 python make_fig3_profiles.py     # Fig. 3
 python make_fig4_size_sweep.py   # Fig. 4 and results/sweep.json
-python sweep_table.py            # Table 3
+python sweep_table.py            # Supplementary Table S9b
 ```
 
-The four figures are reproduced exactly from `results/`. `scaling.py` (Table 1) needs no solver either, but reads the truncated-octahedron meshes of the size sweep (`make_meshes.py to <size> <n_sub>`).
+The four figures are reproduced exactly from `results/`. `scaling.py` (Supplementary Table S9a) needs no solver either, but reads the truncated-octahedron meshes of the size sweep (`make_meshes.py to <size> <n_sub>`).
 
 ## Scripts by section
 
 | Section | Scripts |
 |---|---|
 | Meshes | `make_meshes.py` (truncated octahedra and prisms), `rotate_pat.py` (crystal orientations of the tomography-derived grains) |
-| 5.1 Backends and cost (Table 1, Fig. 2) | `scaling.py`, `merrill80_backend.py`, `prism_fd_classes.py`, `prism_fd_network.py`, `prism_fd_class966.py` |
-| 5.2 Idealised grains (Table 2, Fig. 3) | `merrill_runner.py`, `merrill_symdecomp.py`, `fd_symdecomp.py`, `fd_truncoct.py`, `collect_numbers.py` |
-| 5.3 Size dependence (Table 3, Fig. 4) | `merrill_sizesweep.py`, `make_fig4_size_sweep.py`, `sweep_table.py`, `ranking_meshconv.py` |
-| 5.4 Square prism | `prism_align_fd.py`, `prism_align_merrill.py`, `prism_crossmap.py`, `prism_fd_split.py`, `prism_rerelax.py`, `prism_close.py` |
-| 5.5 Tomography-derived grains (Tables 4 and 5) | `merrill_natural.py`, `merrill_network.py`, `natural_table.py`, `regen_networks.py`, `cache_from_merrill.py`, `explore_V116.py`, `explore_V091.py`, `explore_V091_warm.py` |
+| 5.1 Backends and cost (Fig. 2, Supplementary Table S9a) | `scaling.py`, `merrill80_backend.py`, `prism_fd_classes.py`, `prism_fd_network.py`, `prism_fd_class966.py` |
+| 5.2 Idealised grains (Table 1, Fig. 3) | `merrill_runner.py`, `merrill_symdecomp.py`, `fd_symdecomp.py`, `fd_truncoct.py`, `collect_numbers.py` |
+| 5.3 Size dependence (Fig. 4, Supplementary Table S9b) | `merrill_sizesweep.py`, `make_fig4_size_sweep.py`, `sweep_table.py`, `ranking_meshconv.py` |
+| 5.4 Square prism | `prism_align_fd.py`, `prism_align_merrill.py`, `band_repeats.py`, `prism_crossmap.py`, `prism_fd_split.py`, `prism_rerelax.py`, `prism_close.py` |
+| 5.5 Tomography-derived grains (Tables 2 and 3) | `merrill_natural.py`, `merrill_network.py`, `natural_table.py`, `regen_networks.py`, `cache_from_merrill.py`, `explore_V116.py`, `explore_V091.py`, `explore_V091_warm.py` |
 | 5.6 Symmetry traps | `fd_hessian.py`, `fd_modepush.py`, `fd_symbreak.py` |
-| Supplementary S1–S7 | `make_supplement.py` (needs the full run tree), `merrill_random_lem.py`, `random_lem_fullOh.py`, `merrill_diag.py` |
+| Supplementary S1–S7 | `make_supplement.py` (builds Tables S1a–b and S2–S7 from `paper/results` alone; Table S1c is from `fd_truncoct_size.py`), `merrill_random_lem.py`, `random_lem_fullOh.py`, `merrill_diag.py` |
 | Supplementary S8 (6:5:4 cuboid) | `chen_cuboid_classes.py`, `chen_fd_relax.py`, `chen_fd_network.py`, `chen_fd_flower.py`, `chen_grid_states.py`, `chen_stability.py`, `chen_fd_network_grid.py`, `chen_bloch_point.py`, `chen_full_network.py`, `chen_hessian.py` |
 | Shared code | `_paths.py`, `fd_defs.py` (finite-difference definitions), `path_fixes.py`, `chen_bloch_point_lib.py` |
 

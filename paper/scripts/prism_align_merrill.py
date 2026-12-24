@@ -18,6 +18,16 @@ from pathlib import Path
 import numpy as np
 
 HERE = Path(__file__).resolve().parent
+
+# MERRILL's minimiser stops when the energy changes by less than FTolerance over 13 evaluations; the default
+# (1e-8) can stop a slowly descending state far from a minimum. Every relaxation uses 1e-11 and is restarted once.
+TIGHT = "Set: FTolerance = 1e-11"
+
+
+def relaxed(write, cap=20000):
+    """Minimise, restart the minimiser once (at most 3000 evaluations) and write the result."""
+    return ["Minimize", "Set: MaxEnergyEvaluations = 3000", "Minimize", f"Set: MaxEnergyEvaluations = {cap}",
+            f"WriteMagnetization: filename={write}"]
 sys.path.insert(0, str(HERE))
 from merrill_diag import read_tec  # noqa: E402
 from merrill_runner import P1Interpolator  # noqa: E402
@@ -31,7 +41,7 @@ def main():
     mname = Path(mesh).name
     shutil.copy(mesh, wd / mname)
     head = ["Set: MaxMeshNumber = 1", f"ReadMesh: mesh=1, filename={mname}", "Set: MaxEnergyEvaluations = 20000",
-            "Material: Type=Magnetite, TempC=20"] + [l for l in extra.split(";") if l] + ["ConjugateGradient"]
+            "Material: Type=Magnetite, TempC=20"] + [l for l in extra.split(";") if l] + ["ConjugateGradient", TIGHT]
     run = lambda name, lines: subprocess.run([mbin, f"{name}.mscr"], cwd=wd, check=True, stdout=open(wd / f"{name}.log", "w"),
                                             stderr=subprocess.STDOUT) if (wd / f"{name}.mscr").write_text("\n".join(lines + ["End"]) + "\n") else None
     run("topo", head + ["Randomize: type=all", "WriteMagnetization: filename=topo"])
@@ -42,7 +52,7 @@ def main():
     m = P1Interpolator(rc, rt)(c, rm)
     m /= np.linalg.norm(m, axis=1, keepdims=True)
     np.savetxt(wd / "m0_init.dat", np.hstack([c, m]), fmt="%.10e")
-    run("relax_m0", head + ["ReadMagnetization: filename=m0_init.dat", "Minimize", "WriteMagnetization: filename=m0"])
+    run("relax_m0", head + ["ReadMagnetization: filename=m0_init.dat"] + relaxed("m0"))
     env = dict(os.environ, ONLY_ANGLE="97", EXTRA_MATERIAL=extra, SUBGROUP="full")
     with open(wd / "symdecomp.out", "w") as f:
         subprocess.run([sys.executable, "-I", str(HERE / "merrill_symdecomp.py"), mbin, str(wd / mname), str(wd / "m0.dat"), str(wd / "sym")],

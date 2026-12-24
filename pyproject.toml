@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "symbarrier"
-version = "1.0.1"
-description = "Symmetry quotient networks and verifiable upper bounds for energy barriers in micromagnetic grain models"
+version = "1.0.2"
+description = "Symmetry quotient networks for energy barriers in micromagnetic grain models"
 readme = "README.md"
 requires-python = ">=3.9"
 license = {text = "MIT"}

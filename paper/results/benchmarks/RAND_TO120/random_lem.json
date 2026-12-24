@@ -1,0 +1,229 @@
+{
+ "mesh": "to_120nm.pat",
+ "n_seeds": 100,
+ "init": "independent random direction per node (numpy seed base+k)",
+ "orbit_size_full": 16,
+ "orbit_size_proper": 8,
+ "n_distinct_LEMs": 16,
+ "orbit_states_found": 16,
+ "orbit_states_missed": 0,
+ "found_only_via_improper": 8,
+ "n_outside_orbit": 0,
+ "min_E_rel_m0_kBT": -0.0,
+ "seeds_ending_in_orbit": 100,
+ "distinct": [
+  {
+   "first_seed": 18,
+   "count": 5,
+   "E_rel_m0_kBT": -0.0,
+   "rms_to_orbit_deg": 0.01,
+   "orbit_index": 0,
+   "mean_m": 0.232,
+   "mean_m_dir": [
+    -0.577,
+    0.577,
+    -0.577
+   ]
+  },
+  {
+   "first_seed": 33,
+   "count": 6,
+   "E_rel_m0_kBT": -0.0,
+   "rms_to_orbit_deg": 0.04,
+   "orbit_index": 12,
+   "mean_m": 0.232,
+   "mean_m_dir": [
+    0.577,
+    -0.577,
+    0.577
+   ]
+  },
+  {
+   "first_seed": 6,
+   "count": 5,
+   "E_rel_m0_kBT": 0.23,
+   "rms_to_orbit_deg": 0.06,
+   "orbit_index": 7,
+   "mean_m": 0.232,
+   "mean_m_dir": [
+    -0.577,
+    0.578,
+    -0.577
+   ]
+  },
+  {
+   "first_seed": 7,
+   "count": 10,
+   "E_rel_m0_kBT": 0.23,
+   "rms_to_orbit_deg": 0.06,
+   "orbit_index": 11,
+   "mean_m": 0.232,
+   "mean_m_dir": [
+    0.577,
+    -0.578,
+    0.578
+   ]
+  },
+  {
+   "first_seed": 5,
+   "count": 7,
+   "E_rel_m0_kBT": 0.27,
+   "rms_to_orbit_deg": 0.04,
+   "orbit_index": 1,
+   "mean_m": 0.232,
+   "mean_m_dir": [
+    0.577,
+    -0.578,
+    -0.577
+   ]
+  },
+  {
+   "first_seed": 16,
+   "count": 7,
+   "E_rel_m0_kBT": 0.27,
+   "rms_to_orbit_deg": 0.05,
+   "orbit_index": 13,
+   "mean_m": 0.232,
+   "mean_m_dir": [
+    -0.577,
+    0.578,
+    0.577
+   ]
+  },
+  {
+   "first_seed": 1,
+   "count": 6,
+   "E_rel_m0_kBT": 0.37,
+   "rms_to_orbit_deg": 0.04,
+   "orbit_index": 6,
+   "mean_m": 0.232,
+   "mean_m_dir": [
+    0.577,
+    -0.578,
+    -0.577
+   ]
+  },
+  {
+   "first_seed": 23,
+   "count": 7,
+   "E_rel_m0_kBT": 0.37,
+   "rms_to_orbit_deg": 0.05,
+   "orbit_index": 10,
+   "mean_m": 0.232,
+   "mean_m_dir": [
+    -0.577,
+    0.578,
+    0.577
+   ]
+  },
+  {
+   "first_seed": 25,
+   "count": 8,
+   "E_rel_m0_kBT": 0.63,
+   "rms_to_orbit_deg": 0.08,
+   "orbit_index": 4,
+   "mean_m": 0.232,
+   "mean_m_dir": [
+    -0.577,
+    -0.577,
+    0.578
+   ]
+  },
+  {
+   "first_seed": 31,
+   "count": 6,
+   "E_rel_m0_kBT": 0.63,
+   "rms_to_orbit_deg": 0.07,
+   "orbit_index": 8,
+   "mean_m": 0.232,
+   "mean_m_dir": [
+    0.577,
+    0.577,
+    -0.578
+   ]
+  },
+  {
+   "first_seed": 11,
+   "count": 6,
+   "E_rel_m0_kBT": 0.94,
+   "rms_to_orbit_deg": 0.11,
+   "orbit_index": 3,
+   "mean_m": 0.232,
+   "mean_m_dir": [
+    -0.576,
+    -0.578,
+    0.578
+   ]
+  },
+  {
+   "first_seed": 24,
+   "count": 5,
+   "E_rel_m0_kBT": 0.94,
+   "rms_to_orbit_deg": 0.1,
+   "orbit_index": 15,
+   "mean_m": 0.232,
+   "mean_m_dir": [
+    0.577,
+    0.577,
+    -0.578
+   ]
+  },
+  {
+   "first_seed": 4,
+   "count": 7,
+   "E_rel_m0_kBT": 1.08,
+   "rms_to_orbit_deg": 0.1,
+   "orbit_index": 5,
+   "mean_m": 0.232,
+   "mean_m_dir": [
+    0.577,
+    0.577,
+    0.578
+   ]
+  },
+  {
+   "first_seed": 40,
+   "count": 5,
+   "E_rel_m0_kBT": 1.08,
+   "rms_to_orbit_deg": 0.1,
+   "orbit_index": 9,
+   "mean_m": 0.232,
+   "mean_m_dir": [
+    -0.577,
+    -0.577,
+    -0.578
+   ]
+  },
+  {
+   "first_seed": 0,
+   "count": 5,
+   "E_rel_m0_kBT": 1.31,
+   "rms_to_orbit_deg": 0.11,
+   "orbit_index": 14,
+   "mean_m": 0.232,
+   "mean_m_dir": [
+    -0.577,
+    -0.577,
+    -0.578
+   ]
+  },
+  {
+   "first_seed": 2,
+   "count": 5,
+   "E_rel_m0_kBT": 1.31,
+   "rms_to_orbit_deg": 0.1,
+   "orbit_index": 2,
+   "mean_m": 0.232,
+   "mean_m_dir": [
+    0.577,
+    0.578,
+    0.577
+   ]
+  }
+ ],
+ "wall_s": 448.4,
+ "wall_note": "sum of MERRILL run times over parallel chunks",
+ "n_distinct_minima": 16,
+ "max_rms_to_orbit_deg_minima": 0.11,
+ "orbit_energy_spread_kBT": 1.31
+}

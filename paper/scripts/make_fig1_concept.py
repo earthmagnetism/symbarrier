@@ -34,7 +34,7 @@ for j, (k, txt) in enumerate(((1, "70.5°: 12 edges, 1 class"), (2, "109.5°: 12
     y = -1.75 - 0.27 * j
     a.plot([-1.7, -1.35], [y, y], color=CL[k], lw=3, ls="-" if k < 3 else (0, (1.5, 1)))
     a.text(-1.25, y, txt, fontsize=7.5, va="center", color=INK)
-a.text(-1.75, -2.65, "bold: the one path computed per class; its upper bound\nholds on every edge of the class orbit (thin)", fontsize=7, color=INK2, va="top")
+a.text(-1.75, -2.65, "bold: the one path computed per class; its path maximum\nholds on every edge of the class orbit (thin)", fontsize=7, color=INK2, va="top")
 a.set_xlim(-1.8, 1.9); a.set_ylim(-3.0, 2.2)
 
 b = fig.add_axes([0.35, 0.02, 0.65, 0.93]); b.axis("off"); b.set_xlim(-3, 100); b.set_ylim(2, 66)

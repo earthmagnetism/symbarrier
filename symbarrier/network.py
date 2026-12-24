@@ -2,7 +2,8 @@
 
 Nodes are the G x {1,T} orbits of one or more seed states; candidate edges form a short-edge graph; edge
 classes are the group orbits on unordered node pairs; one NEB per class populates every edge of its orbit.
-The minimax over the network is an upper bound on the barrier between two nodes (mountain-pass property).
+The minimax over the network is the lowest path maximum over all routes between two nodes; for continuous paths it
+bounds the barrier from above (mountain-pass property).
 """
 import heapq
 

@@ -16,21 +16,21 @@
  "n_new_paths": 0,
  "missing_classes": [],
  "n_network_edges": 6,
- "minimax_m0_to_minus_m0_kT": 617.17,
+ "minimax_m0_to_minus_m0_kT": 617.16,
  "escape_barrier_by_family_kT": {
-  "0": 617.17,
-  "1": 615.57
+  "0": 617.16,
+  "1": 615.56
  },
  "hops": {
   "0-1": {
    "reused": true,
    "n_bounds": 2,
-   "saddle_E_kT": 617.17
+   "saddle_E_kT": 617.16
   },
   "0-2": {
    "reused": true,
    "n_bounds": 1,
-   "saddle_E_kT": 2428.56
+   "saddle_E_kT": 2428.57
   },
   "0-3": {
    "reused": true,
@@ -40,7 +40,7 @@
   "2-3": {
    "reused": true,
    "n_bounds": 1,
-   "saddle_E_kT": 616.61
+   "saddle_E_kT": 616.59
   }
  },
  "timing": {

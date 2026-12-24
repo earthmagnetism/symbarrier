@@ -9,23 +9,23 @@
  },
  "family_energy_kT": {
   "0": 0.0,
-  "1": 21.1
+  "1": 21.08
  },
  "n_short_edges": 6,
  "n_classes": 4,
  "n_new_paths": 0,
  "missing_classes": [],
  "n_network_edges": 6,
- "minimax_m0_to_minus_m0_kT": 641.08,
+ "minimax_m0_to_minus_m0_kT": 641.04,
  "escape_barrier_by_family_kT": {
-  "0": 641.08,
-  "1": 600.54
+  "0": 641.04,
+  "1": 600.53
  },
  "hops": {
   "0-1": {
    "reused": true,
    "n_bounds": 2,
-   "saddle_E_kT": 641.08
+   "saddle_E_kT": 641.04
   },
   "0-2": {
    "reused": true,
@@ -35,12 +35,12 @@
   "0-3": {
    "reused": true,
    "n_bounds": 1,
-   "saddle_E_kT": 3287.28
+   "saddle_E_kT": 3287.29
   },
   "2-3": {
    "reused": true,
    "n_bounds": 1,
-   "saddle_E_kT": 621.64
+   "saddle_E_kT": 621.61
   }
  },
  "timing": {

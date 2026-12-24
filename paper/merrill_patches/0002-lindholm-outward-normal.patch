@@ -1,0 +1,12 @@
+--- a/src/data/BAmatrix.f90	2026-11-29 14:48:46.717728322 +1100
++++ b/src/data/BAmatrix.f90	2026-11-29 14:48:46.772632417 +1100
+@@ -84,7 +84,8 @@
+ 
+          ! -- the INWARD normal to surface face of a boundary element
+          !   (ie Lindholms variable Zeta)
+-         signvolume = sign(1.0_dp, calc_signed_volume(x0, p1, p2, p3))
++         ! orientation of the boundary triangle (outward), independent of the observation point x0
++         signvolume = -1.0_dp
+          b = calc_b(p1, p2, p3, signvolume)
+          c = calc_c(p1, p2, p3, signvolume)
+          d = calc_d(p1, p2, p3, signvolume)
