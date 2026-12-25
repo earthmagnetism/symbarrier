@@ -67,7 +67,7 @@ symbarrier-network grid NX,NY,NZ DX_NM WORKDIR SEED [SEED ...] [options]
 | `--material LINE` | merrill | `Type=Magnetite, TempC=20` | MERRILL material line |
 | `--extra LINE` | merrill | none | extra MERRILL script line, repeatable (e.g. `--extra "Set: K2 = 0"`) |
 | `--mask FILE` | grid | none | boolean mask `.npy` |
-| `--material fd\|merrill20C` | grid | `fd` | material preset |
+| `--material NAME` | grid | `fd` | material preset, `fd` or `merrill20C` |
 
 The command prints a JSON summary (group size, nodes, classes, reversal and escape values, timing) and writes the
 files of Section 5.
@@ -114,8 +114,9 @@ In `WORKDIR` (command line) or `outdir` (Python):
 |---|---|
 | `network.json` | group size with and without T; nodes per family and family energies (kT above m0); the short-edge graph and the network edges; the number of classes and of new paths; `minimax_m0_to_minus_m0_kT`; `escape_barrier_by_family_kT`; `hops`: one entry per class with the path maximum (`saddle_E_kT`), the barriers from both ends, the energy profile, the largest rms angle between neighbouring images, the interior minima and the solver's stop reason and evaluation count (or `reused` for cached classes); timing |
 | `rate_matrix_per_s.csv` | Arrhenius rates k_ab = f0 exp[−(E_s − E_a)/kT] between all nodes; detailed balance holds by construction |
-| `round1/`, `round2/`, … | with `--explore`: `network.json` and `rate_matrix_per_s.csv` of each round, and `new_family_energy_kT.json` when a family is added |
+| `round1/`, `round2/`, … | with `--explore`: `network.json` and `rate_matrix_per_s.csv` of each round, `path_cache.npz` (all paths so far), and `new_families.npy` with `new_family_energy_kT.json` when a family is added |
 | `explore.json` | with `--explore`: one record per round (families, nodes, classes, new paths, band minima relaxed, new families, reversal and escape values, timing) |
+| `families.npy`, `path_cache.npz` | with `--explore`: the final set of families and all computed paths, ready for reuse (Section 7.5) |
 
 The solver working directory (MERRILL backend) keeps every script, log, relaxed state and band, so each reported value
 can be traced to the path that produced it.
@@ -191,6 +192,14 @@ res = explore(be, seeds, outdir="work/out", cache=cache)
 
 Every cached path enters the edge set, and each class keeps the lowest path maximum. `paper/scripts/cache_from_merrill.py`
 builds such a cache from stored MERRILL bands.
+
+An interrupted or finished `--explore` run stores its paths, so it can be continued without recomputing them:
+
+```python
+from symbarrier.workflow import explore, load_cache
+cache = load_cache("work/round1/path_cache.npz")
+res = explore(be, seeds, outdir="work/continued", cache=cache)
+```
 
 ### 7.6 Reproducing a table of the paper
 
