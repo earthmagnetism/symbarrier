@@ -65,7 +65,7 @@ Another solver fits behind the four-operation interface in `backends/base.py` (`
 
 ## Use
 
-The full description of inputs, outputs, options and expected behaviour, with tutorials, is in [`docs/user_guide.md`](docs/user_guide.md).
+The full description of inputs, outputs, options and expected behaviour, with tutorials, is online at https://earthmagnetism.github.io/symbarrier/ and in [`docs/user_guide.md`](docs/user_guide.md).
 
 ```
 symbarrier-network merrill /path/to/merrill grain.pat work/ m0.dat [seed2.dat ...] [--explore] [--K 4] [--K-cross 2] [--extra "Set: K2 = 0"]
@@ -110,7 +110,7 @@ Any machine that runs the chosen solver; paper timings are single-core except wh
 
 Xiangyu Zhao and Xiang Zhao. Symmetry quotient networks for computing micromagnetic transition barriers in magnetic grains. Submitted to *Computers & Geosciences*.
 
-Software: symbarrier v1.0.2, archived on Zenodo; the record https://doi.org/10.5281/zenodo.24433176 (v1.0.1) links to all versions. The software metadata are in `CITATION.cff`; GitHub shows them under "Cite this repository".
+Software: symbarrier v1.0.2, archived on Zenodo: https://doi.org/10.5281/zenodo.25594816. The software metadata are in `CITATION.cff`; GitHub shows them under "Cite this repository".
 
 ## License
 

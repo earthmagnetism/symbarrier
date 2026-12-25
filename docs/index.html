@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Symmetry quotient networks for energy
+barriers in magnetic grains">
+<title>symbarrier: Symmetry quotient networks for energy barriers in
+magnetic grains</title>
+<style>
+:root{--ink:#1d2430;--soft:#5a6575;--line:#dfe4ea;--accent:#0b5f98;--code:#f5f7f9;--bg:#fff}
+@media (prefers-color-scheme:dark){:root{--ink:#e4e8ee;--soft:#a3adba;--line:#343c47;--accent:#7dbbe6;--code:#1e242c;--bg:#14181d}figure img{background:#fff;border-radius:6px}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:grid;grid-template-columns:17rem minmax(0,46rem);gap:3rem;justify-content:center;padding:2.5rem 1.5rem 5rem}
+header,main{grid-column:2;min-width:0}
+header h1{font-size:2.1rem;margin:0}
+header .subtitle{color:var(--soft);font-size:1.1rem;margin:.2rem 0 .8rem}
+header nav a{margin-right:1.2rem}
+#TOC{grid-column:1;grid-row:1/span 2;position:sticky;top:2rem;align-self:start;max-height:calc(100vh - 4rem);overflow:auto;font-size:.9rem;border-right:1px solid var(--line);padding-right:1rem}
+#TOC ul{list-style:none;margin:0;padding:0}#TOC ul ul{padding-left:.9rem}#TOC li{margin:.3rem 0}#TOC a{color:var(--soft);text-decoration:none}#TOC a:hover{color:var(--accent)}
+a{color:var(--accent)}
+main h1{font-size:1.5rem;margin:2.8rem 0 .8rem;padding-top:1rem;border-top:1px solid var(--line)}
+main h2{font-size:1.15rem;margin:2rem 0 .5rem}
+code{font:.88em/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--code);padding:.1em .3em;border-radius:4px}
+pre{background:var(--code);border:1px solid var(--line);border-radius:6px;padding:.9rem 1rem;overflow-x:auto}pre code{background:none;padding:0}
+table{border-collapse:collapse;width:100%;font-size:.93rem;margin:1rem 0;display:block;overflow-x:auto}
+th,td{text-align:left;vertical-align:top;padding:.45rem .8rem .45rem 0;border-bottom:1px solid var(--line)}
+figure{margin:1.6rem 0}figure img{width:100%;height:auto}figcaption{color:var(--soft);font-size:.9rem}
+dt{margin-top:1rem;overflow-wrap:anywhere}dd{margin:.2rem 0 0 1.2rem}
+@media (max-width:62rem){body{display:block;padding:1.4rem 1.1rem 4rem}#TOC{position:static;max-height:none;border:1px solid var(--line);border-radius:6px;padding:.8rem 1rem;margin:1.4rem 0}}
+@media print{body{display:block}#TOC{display:none}}
+
+</style>
+</head>
+<body>
+<header>
+<h1>symbarrier</h1>
+<p class="subtitle">Symmetry quotient networks for energy barriers in
+magnetic grains</p>
+<nav><a href="https://github.com/earthmagnetism/symbarrier">Source code</a><a href="https://github.com/earthmagnetism/symbarrier/releases">Releases</a><a href="https://github.com/earthmagnetism/certbarrier">certbarrier</a></nav>
+</header>
+<nav id="TOC" aria-label="Contents">
+<ul>
+<li><a href="#installation" id="toc-installation">Installation</a></li>
+<li><a href="#how-it-works" id="toc-how-it-works">How it works</a></li>
+<li><a href="#concepts" id="toc-concepts">1. Concepts</a></li>
+<li><a href="#inputs" id="toc-inputs">2. Inputs</a>
+<ul>
+<li><a href="#merrill-backend-finite-elements"
+id="toc-merrill-backend-finite-elements">2.1 MERRILL backend (finite
+elements)</a></li>
+<li><a href="#magnum.np-backend-finite-differences"
+id="toc-magnum.np-backend-finite-differences">2.2 magnum.np backend
+(finite differences)</a></li>
+<li><a href="#seeds" id="toc-seeds">2.3 Seeds</a></li>
+</ul></li>
+<li><a href="#command-line" id="toc-command-line">3. Command
+line</a></li>
+<li><a href="#python-interface" id="toc-python-interface">4. Python
+interface</a></li>
+<li><a href="#outputs" id="toc-outputs">5. Outputs</a></li>
+<li><a href="#expected-behaviour" id="toc-expected-behaviour">6.
+Expected behaviour</a></li>
+<li><a href="#tutorials" id="toc-tutorials">7. Tutorials</a>
+<ul>
+<li><a href="#how-many-paths-does-a-grain-need-no-solver"
+id="toc-how-many-paths-does-a-grain-need-no-solver">7.1 How many paths
+does a grain need? (no solver)</a></li>
+<li><a href="#barrier-network-of-a-symmetric-grain-with-merrill"
+id="toc-barrier-network-of-a-symmetric-grain-with-merrill">7.2 Barrier
+network of a symmetric grain with MERRILL</a></li>
+<li><a href="#grain-without-point-symmetry-adaptive-exploration"
+id="toc-grain-without-point-symmetry-adaptive-exploration">7.3 Grain
+without point symmetry: adaptive exploration</a></li>
+<li><a href="#finite-difference-grid-with-a-mask"
+id="toc-finite-difference-grid-with-a-mask">7.4 Finite-difference grid
+with a mask</a></li>
+<li><a href="#reusing-paths-from-another-run"
+id="toc-reusing-paths-from-another-run">7.5 Reusing paths from another
+run</a></li>
+<li><a href="#reproducing-a-table-of-the-paper"
+id="toc-reproducing-a-table-of-the-paper">7.6 Reproducing a table of the
+paper</a></li>
+</ul></li>
+<li><a href="#assumptions-and-scope"
+id="toc-assumptions-and-scope">Assumptions and scope</a></li>
+<li><a href="#troubleshooting"
+id="toc-troubleshooting">Troubleshooting</a></li>
+<li><a href="#citation-and-licence"
+id="toc-citation-and-licence">Citation and licence</a></li>
+</ul>
+</nav>
+<main>
+<p><code>symbarrier</code> computes the energy barriers between the
+magnetic states of a single grain. It finds the symmetry of the grain
+from its mesh and runs one path calculation for each class of equivalent
+state pairs, in place of one for every pair. The result is a barrier
+network: the reversal barrier, the escape barrier of every state and a
+matrix of transition rates.</p>
+<figure>
+<img src="overview.svg"
+alt="The 16 symmetry-related vortex states of a 100 nm truncated octahedron form 120 pairs. Pairs with the same number are equivalent under the symmetry of the grain and time reversal. There are seven classes, so seven path calculations replace 120." />
+<figcaption aria-hidden="true">The 16 symmetry-related vortex states of
+a 100 nm truncated octahedron form 120 pairs. Pairs with the same number
+are equivalent under the symmetry of the grain and time reversal. There
+are seven classes, so seven path calculations replace 120.</figcaption>
+</figure>
+<p>It works with the finite-element code MERRILL and the
+finite-difference code magnum.np. Other solvers can be added through a
+small interface.</p>
+<h1 id="installation">Installation</h1>
+<pre><code>git clone https://github.com/earthmagnetism/symbarrier
+cd symbarrier
+pip install .            # NumPy and SciPy
+python examples/classes_without_merrill.py</code></pre>
+<p>The example needs no micromagnetic solver. It prints the symmetry
+group, the states and the number of paths for the grain in the figure.
+Python 3.9 or later.</p>
+<p>A solver is needed only to relax states and compute paths:</p>
+<ul>
+<li><strong>MERRILL</strong> (finite elements): an external program,
+called by <code>symbarrier</code>; tested with version 2.2.1. The build
+used for the paper is described in
+<code>paper/merrill_patches/README.md</code>.</li>
+<li><strong>magnum.np</strong> (finite differences):
+<code>pip install ".[fd]"</code>; tested with version 2.2.0.</li>
+</ul>
+<h1 id="how-it-works">How it works</h1>
+<ol type="1">
+<li><strong>Symmetry.</strong> The elements of the cubic group
+O<sub>h</sub> that map the mesh onto itself are detected and combined
+with time reversal.</li>
+<li><strong>States.</strong> Each relaxed state you supply generates all
+its symmetry-related copies.</li>
+<li><strong>Classes.</strong> The connections between nearby states are
+sorted into classes of equivalent pairs.</li>
+<li><strong>Paths.</strong> One minimum-energy path is computed per
+class.</li>
+<li><strong>Network.</strong> The paths are assembled into the full
+network, which gives the reversal barrier, the escape barriers and the
+rate matrix.</li>
+<li><strong>Exploration (optional).</strong> Energy minima found along
+the paths are relaxed and added as new states, until no new one
+appears.</li>
+</ol>
+<p>The number of paths falls by a factor of up to 96 for a grain with
+the full cubic symmetry, up to 32 for a square prism, and 2 for a grain
+without any symmetry.</p>
+<h1 id="concepts">1. Concepts</h1>
+<ul>
+<li><strong>Sample points.</strong> The positions at which the
+magnetisation is stored: the nodes of a tetrahedral mesh (MERRILL
+backend) or the active cells of a regular grid (magnum.np backend).</li>
+<li><strong>State.</strong> An array of unit vectors of shape (n, 3),
+one per sample point, in the backend’s sample order.</li>
+<li><strong>Seed / family.</strong> A relaxed state supplied by the user
+(or recovered by the adaptive loop). All states related to a seed by the
+symmetry group form one family; the first seed is the reference state
+m0.</li>
+<li><strong>Group.</strong> The elements of the cubic group O_h that map
+the sample points onto themselves (detected automatically), combined
+with time reversal T (m → −m).</li>
+<li><strong>Node.</strong> One state of the network: an element of the
+orbit of a family.</li>
+<li><strong>Edge class.</strong> An orbit of the group on pairs of
+nodes. One minimum-energy path is computed per class; its energy profile
+applies to every pair in the class.</li>
+<li><strong>Path maximum.</strong> The highest image energy of a
+computed band. Each class keeps the lowest path maximum over all bands
+computed for it.</li>
+<li><strong>Reversal and escape.</strong> The reversal value is the
+minimax barrier from m0 to −m0 over the network; the escape value of a
+family is the lowest barrier over the edges that leave it.</li>
+</ul>
+<p>Energies are reported in units of kT with T = 300 K unless
+<code>temperature_K</code> is changed.</p>
+<h1 id="inputs">2. Inputs</h1>
+<h2 id="merrill-backend-finite-elements">2.1 MERRILL backend (finite
+elements)</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Input</th>
+<th>Format</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>MERRILL executable</td>
+<td>path to a MERRILL 2.2.1 binary (key=value script syntax). See
+<code>paper/merrill_patches/</code> for the build used in the
+paper.</td>
+</tr>
+<tr class="even">
+<td>Mesh</td>
+<td>PATRAN neutral file (<code>.pat</code>), coordinates in micrometres,
+as read by MERRILL. The cubic crystal axes are the mesh x, y and z axes;
+rotate the mesh for another orientation
+(<code>paper/scripts/rotate_pat.py</code>).</td>
+</tr>
+<tr class="odd">
+<td>Seed states</td>
+<td>text files with one line per mesh node, <code>x y z mx my mz</code>,
+in MERRILL’s node order (the format written by MERRILL’s
+<code>WriteMagnetization</code>). Only the last three columns are used;
+they are normalised.</td>
+</tr>
+<tr class="even">
+<td>Material</td>
+<td>a MERRILL material line, default
+<code>Type=Magnetite, TempC=20</code>; further MERRILL lines through
+<code>--extra</code>.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="magnum.np-backend-finite-differences">2.2 magnum.np backend
+(finite differences)</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Input</th>
+<th>Format</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Grid</td>
+<td>number of cells <code>Nx,Ny,Nz</code> and cell size in nm (cubic
+cells).</td>
+</tr>
+<tr class="even">
+<td>Mask</td>
+<td>optional <code>.npy</code> boolean array of shape (Nx, Ny, Nz);
+cells outside the mask carry no magnetisation.</td>
+</tr>
+<tr class="odd">
+<td>Seed states</td>
+<td><code>.npy</code> arrays of shape (Nx, Ny, Nz, 3); values outside
+the mask are ignored.</td>
+</tr>
+<tr class="even">
+<td>Material</td>
+<td>preset <code>fd</code> (Ms = 480 kA/m, A = 13.3 pJ/m, K1 = −13.3
+kJ/m³) or <code>merrill20C</code> (MERRILL’s magnetite constants at 20
+°C including K2); in Python any dictionary with <code>Ms</code>,
+<code>A</code>, <code>K1</code>, <code>K2</code> in SI units.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="seeds">2.3 Seeds</h2>
+<p>Seeds should be relaxed states. They are relaxed again before the
+network is built (<code>relax_nodes=True</code>); a seed that moves onto
+the orbit of an earlier seed is merged with it. Supply several seeds
+when several kinds of state are expected (for example single-vortex
+states along different axes); the adaptive loop (<code>--explore</code>)
+can recover further states from the computed bands.</p>
+<h1 id="command-line">3. Command line</h1>
+<pre><code>symbarrier-network merrill MERRILL_BIN MESH WORKDIR SEED [SEED ...] [options]
+symbarrier-network grid NX,NY,NZ DX_NM WORKDIR SEED [SEED ...] [options]</code></pre>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Option</th>
+<th>Backend</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>--K N</code></td>
+<td>both</td>
+<td>4</td>
+<td>each node is joined to its N nearest nodes in the short-edge
+graph</td>
+</tr>
+<tr class="even">
+<td><code>--K-cross N</code></td>
+<td>both</td>
+<td>2</td>
+<td>each node is also joined to its N nearest nodes of every other
+family</td>
+</tr>
+<tr class="odd">
+<td><code>--proper-only</code></td>
+<td>both</td>
+<td>off</td>
+<td>restrict the group to proper rotations (omits handedness-changing
+elements)</td>
+</tr>
+<tr class="even">
+<td><code>--explore</code></td>
+<td>both</td>
+<td>off</td>
+<td>adaptive loop: relax interior band minima, add new families, repeat
+until none is new</td>
+</tr>
+<tr class="odd">
+<td><code>--max-evals N</code></td>
+<td>merrill</td>
+<td>1000</td>
+<td>MERRILL path evaluations per band</td>
+</tr>
+<tr class="even">
+<td><code>--material LINE</code></td>
+<td>merrill</td>
+<td><code>Type=Magnetite, TempC=20</code></td>
+<td>MERRILL material line</td>
+</tr>
+<tr class="odd">
+<td><code>--extra LINE</code></td>
+<td>merrill</td>
+<td>none</td>
+<td>extra MERRILL script line, repeatable
+(e.g. <code>--extra "Set: K2 = 0"</code>)</td>
+</tr>
+<tr class="even">
+<td><code>--mask FILE</code></td>
+<td>grid</td>
+<td>none</td>
+<td>boolean mask <code>.npy</code></td>
+</tr>
+<tr class="odd">
+<td><code>--material NAME</code></td>
+<td>grid</td>
+<td><code>fd</code></td>
+<td>material preset, <code>fd</code> or <code>merrill20C</code></td>
+</tr>
+</tbody>
+</table>
+<p>The command prints a JSON summary (group size, nodes, classes,
+reversal and escape values, timing) and writes the files of Section
+5.</p>
+<h1 id="python-interface">4. Python interface</h1>
+<pre class="python"><code>import numpy as np
+from symbarrier.backends import MerrillBackend, MagnumNPBackend
+from symbarrier.workflow import run_network, explore
+
+be = MerrillBackend(&quot;/path/to/merrill&quot;, &quot;grain.pat&quot;, &quot;work&quot;)     # or MagnumNPBackend((24, 24, 40), (5e-9,) * 3)
+m0 = np.loadtxt(&quot;m0.dat&quot;)[:, 3:6]
+m0 /= np.linalg.norm(m0, axis=1, keepdims=True)
+res = run_network(be, [m0], outdir=&quot;work/out&quot;)                   # one pass
+res = explore(be, [m0], outdir=&quot;work/out&quot;)                       # adaptive loop</code></pre>
+<p>Main keyword arguments of <code>run_network</code> (also accepted by
+<code>explore</code>):</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Argument</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>K</code>, <code>K_cross</code>, <code>proper_only</code></td>
+<td>4, 2, False</td>
+<td>as on the command line</td>
+</tr>
+<tr class="even">
+<td><code>n_images</code></td>
+<td>19</td>
+<td>images per band</td>
+</tr>
+<tr class="odd">
+<td><code>split_kT</code></td>
+<td>2.0</td>
+<td>an interior image is a band minimum if it lies this far (kT) below
+both neighbours and below the maxima on both sides</td>
+</tr>
+<tr class="even">
+<td><code>tol_deg</code></td>
+<td>5.0</td>
+<td>two states are the same node if their volume-weighted rms angle is
+below this value</td>
+</tr>
+<tr class="odd">
+<td><code>f0</code></td>
+<td>1e9</td>
+<td>attempt frequency (s⁻¹) of the rate matrix</td>
+</tr>
+<tr class="even">
+<td><code>cache</code></td>
+<td>None</td>
+<td>list of earlier paths
+<code>{"start", "end", "saddle_abs_kT"}</code>; a class whose orbit
+contains a cached pair is not recomputed</td>
+</tr>
+<tr class="odd">
+<td><code>cache_only</code></td>
+<td>False</td>
+<td>assemble the network from cached paths only (no new bands)</td>
+</tr>
+<tr class="even">
+<td><code>relax_nodes</code></td>
+<td>True</td>
+<td>relax the seeds before building the network</td>
+</tr>
+</tbody>
+</table>
+<p><code>explore</code> also takes <code>max_rounds</code> (default 5).
+The relaxation protocol of the MERRILL backend (tight stopping tolerance
+and one restart) is set in <code>symbarrier/merrill.py</code>.</p>
+<p>A new solver can be added by implementing the four operations of
+<code>symbarrier/backends/base.py</code>: <code>energy(fields)</code>,
+<code>relax(fields)</code>, <code>neb(a, b, n_images)</code> returning
+the image energies and fields, together with the sample points
+(<code>coords</code>), volume weights (<code>weights</code>) and an
+interpolator for the group action.</p>
+<h1 id="outputs">5. Outputs</h1>
+<p>In <code>WORKDIR</code> (command line) or <code>outdir</code>
+(Python):</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>File</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>network.json</code></td>
+<td>group size with and without T; nodes per family and family energies
+(kT above m0); the short-edge graph and the network edges; the number of
+classes and of new paths; <code>minimax_m0_to_minus_m0_kT</code>;
+<code>escape_barrier_by_family_kT</code>; <code>hops</code>: one entry
+per class with the path maximum (<code>saddle_E_kT</code>), the barriers
+from both ends, the energy profile, the largest rms angle between
+neighbouring images, the interior minima and the solver’s stop reason
+and evaluation count (or <code>reused</code> for cached classes);
+timing</td>
+</tr>
+<tr class="even">
+<td><code>rate_matrix_per_s.csv</code></td>
+<td>Arrhenius rates k_ab = f0 exp[−(E_s − E_a)/kT] between all nodes;
+detailed balance holds by construction</td>
+</tr>
+<tr class="odd">
+<td><code>round1/</code>, <code>round2/</code>, …</td>
+<td>with <code>--explore</code>: <code>network.json</code> and
+<code>rate_matrix_per_s.csv</code> of each round,
+<code>path_cache.npz</code> (all paths so far), and
+<code>new_families.npy</code> with
+<code>new_family_energy_kT.json</code> when a family is added</td>
+</tr>
+<tr class="even">
+<td><code>explore.json</code></td>
+<td>with <code>--explore</code>: one record per round (families, nodes,
+classes, new paths, band minima relaxed, new families, reversal and
+escape values, timing)</td>
+</tr>
+<tr class="odd">
+<td><code>families.npy</code>, <code>path_cache.npz</code></td>
+<td>with <code>--explore</code>: the final set of families and all
+computed paths, ready for reuse (Section 7.5)</td>
+</tr>
+</tbody>
+</table>
+<p>The solver working directory (MERRILL backend) keeps every script,
+log, relaxed state and band, so each reported value can be traced to the
+path that produced it.</p>
+<h1 id="expected-behaviour">6. Expected behaviour</h1>
+<ul>
+<li><strong>Group detection.</strong> An element is accepted if it maps
+every sample point onto a sample point within 10⁻³ of the shortest mesh
+edge (or cell size). Symmetric meshes give the full group (48 elements
+of O_h for a truncated octahedron or cube); a grain without point
+symmetry gives the identity only, and the reduction comes from time
+reversal and from reusing paths in the adaptive loop.</li>
+<li><strong>Unstructured meshes.</strong> On a Delaunay mesh the group
+action interpolates the field, and symmetry copies of a state can differ
+slightly in energy (a few kT on coarse meshes). The network uses one
+representative per class; refine the mesh if this residual matters for
+the barrier of interest.</li>
+<li><strong>Path maxima.</strong> Reported barriers are discrete path
+maxima of the computed bands. A band that MERRILL reports as failed or
+stagnated still gives a valid path maximum; a band with large gaps
+between images (the rms angle is stored) is less reliable. Adding bands
+or families can only lower the reported values, except when a new state
+lies below m0.</li>
+<li><strong>Adaptive loop.</strong> Each round computes only the classes
+that involve new families; earlier classes are taken from the cache. The
+loop stops when no relaxed band minimum is new (outside 5° of every
+node) or after <code>max_rounds</code>.</li>
+<li><strong>Relaxation.</strong> States are relaxed with a tight
+stopping tolerance and one restart. For states that will be reported,
+relax a few small random perturbations as well: a minimum returns to
+itself.</li>
+</ul>
+<h1 id="tutorials">7. Tutorials</h1>
+<h2 id="how-many-paths-does-a-grain-need-no-solver">7.1 How many paths
+does a grain need? (no solver)</h2>
+<pre><code>python examples/classes_without_merrill.py                    # built-in 100 nm truncated octahedron, &lt;111&gt; vortex
+python examples/classes_without_merrill.py grain.pat m0.dat   # any mesh and saved state</code></pre>
+<p>The script prints the group order, the orbit of m0 and the number of
+edge classes, that is, the number of paths the network needs, before any
+micromagnetic run.</p>
+<h2 id="barrier-network-of-a-symmetric-grain-with-merrill">7.2 Barrier
+network of a symmetric grain with MERRILL</h2>
+<ol type="1">
+<li><p>Build MERRILL (see <code>paper/merrill_patches/README.md</code>)
+and relax a vortex state on the mesh, writing it with
+<code>WriteMagnetization</code> (<code>m0.dat</code>).</p></li>
+<li><p>Run</p>
+<pre><code>symbarrier-network merrill /path/to/merrill grain.pat work/ m0.dat</code></pre></li>
+<li><p>Read <code>work/network.json</code>:
+<code>minimax_m0_to_minus_m0_kT</code> is the reversal value, and
+<code>hops</code> lists one path per class with its profile and stop
+reason.</p></li>
+</ol>
+<h2 id="grain-without-point-symmetry-adaptive-exploration">7.3 Grain
+without point symmetry: adaptive exploration</h2>
+<pre><code>symbarrier-network merrill /path/to/merrill grain.pat work/ m0.dat m1.dat m2.dat --explore</code></pre>
+<p>Supply the lowest distinct states found by relaxing structured and
+random candidates. Round 1 computes the classes of the seed families;
+each later round adds the states recovered from band minima and computes
+only the classes that involve them. <code>work/explore.json</code>
+summarises the rounds.</p>
+<h2 id="finite-difference-grid-with-a-mask">7.4 Finite-difference grid
+with a mask</h2>
+<pre class="python"><code>import numpy as np
+mask = np.zeros((24, 24, 40), bool); mask[...] = True          # replace by the grain shape
+np.save(&quot;mask.npy&quot;, mask)</code></pre>
+<pre><code>symbarrier-network grid 24,24,40 5 work/ m0.npy --mask mask.npy --material merrill20C</code></pre>
+<h2 id="reusing-paths-from-another-run">7.5 Reusing paths from another
+run</h2>
+<pre class="python"><code>from symbarrier.workflow import explore
+cache = [{&quot;start&quot;: a, &quot;end&quot;: b, &quot;saddle_abs_kT&quot;: e} for a, b, e in earlier_paths]   # end fields and path maximum
+res = explore(be, seeds, outdir=&quot;work/out&quot;, cache=cache)</code></pre>
+<p>Every cached path enters the edge set, and each class keeps the
+lowest path maximum. <code>paper/scripts/cache_from_merrill.py</code>
+builds such a cache from stored MERRILL bands.</p>
+<p>An interrupted or finished <code>--explore</code> run stores its
+paths, so it can be continued without recomputing them:</p>
+<pre class="python"><code>from symbarrier.workflow import explore, load_cache
+cache = load_cache(&quot;work/round1/path_cache.npz&quot;)
+res = explore(be, seeds, outdir=&quot;work/continued&quot;, cache=cache)</code></pre>
+<h2 id="reproducing-a-table-of-the-paper">7.6 Reproducing a table of the
+paper</h2>
+<pre><code>cd paper/scripts
+python make_supplement.py          # Tables S1a-b and S2-S7, from paper/results alone (writes paper/Supplementary.md)</code></pre>
+<p>The scripts that run a solver read and write the run tree given by
+<code>SYMBARRIER_RUNS</code>; see <code>paper/README.md</code>.</p>
+<h1 id="assumptions-and-scope">Assumptions and scope</h1>
+<ul>
+<li><strong>Crystal symmetry.</strong> The package applies to cubic
+minerals such as magnetite, titanomagnetite, greigite and metallic iron,
+with exchange, demagnetising and cubic anisotropy energy. Uniaxial,
+hexagonal and trigonal anisotropy need a different group, which is not
+implemented.</li>
+<li><strong>Crystal axes.</strong> The cubic axes are the x, y and z
+axes of the mesh or grid. For another orientation, rotate the mesh first
+with <code>paper/scripts/rotate_pat.py</code>.</li>
+<li><strong>Applied field.</strong> Zero.</li>
+<li><strong>Barriers.</strong> Each reported value is the lowest path
+maximum among the computed bands. More paths or states can only lower
+it, unless a new state lies below the reference state. To prove a
+rigorous upper bound along a computed path, use the companion package <a
+href="https://github.com/earthmagnetism/certbarrier">certbarrier</a>.</li>
+</ul>
+<h1 id="troubleshooting">Troubleshooting</h1>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>What you see</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Fewer symmetry elements than expected</td>
+<td>the mesh is not symmetric, or is rotated away from the crystal axes;
+check the node positions or rotate the mesh</td>
+</tr>
+<tr class="even">
+<td><code>state file must list the mesh nodes in the same order</code></td>
+<td>write the state from the same mesh that you pass to the script</td>
+</tr>
+<tr class="odd">
+<td><code>minimax_m0_to_minus_m0_kT</code> is <code>null</code></td>
+<td>the network does not connect the state to its reverse; raise
+<code>--K</code> or <code>--K-cross</code>, or check for bands without
+finite energies</td>
+</tr>
+<tr class="even">
+<td>Two seeds give one family</td>
+<td>they are symmetry copies of the same state</td>
+</tr>
+<tr class="odd">
+<td><code>--explore</code> stops at <code>max_rounds</code></td>
+<td>continue from the stored paths (Section 7.5)</td>
+</tr>
+</tbody>
+</table>
+<h1 id="citation-and-licence">Citation and licence</h1>
+<p>Xiangyu Zhao and Xiang Zhao, <em>Symmetry quotient networks for
+computing micromagnetic transition barriers in magnetic grains</em>,
+submitted to <em>Computers &amp; Geosciences</em>.</p>
+<p>Software: symbarrier v1.0.2, <a
+href="https://doi.org/10.5281/zenodo.25594816">doi.org/10.5281/zenodo.25594816</a>.</p>
+<p>The package is under the MIT licence. The two <code>.patch</code>
+files in <code>paper/merrill_patches/</code> contain parts of MERRILL
+and are under the GNU AGPL v3. MERRILL itself is not included.</p>
+</main>
+</body>
+</html>
